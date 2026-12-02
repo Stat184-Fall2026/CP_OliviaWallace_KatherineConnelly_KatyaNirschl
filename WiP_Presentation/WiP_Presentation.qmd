@@ -1,0 +1,57 @@
+---
+title: "Your Title"
+subtitle: "A Work-in-Progress Presentation"
+authors:
+  - "Author 1"
+  - "Author 2"
+  - "Author 3"
+format: 
+  revealjs:
+    embed-resources: true
+    theme: simple
+    transition: fade
+---
+
+<!-- You can customize the revealjs options. I've attempted to highlight some of the keywords to help you. Check out the Reveal JS Quarto guide for more details, options, and examples: https://quarto.org/docs/presentations/revealjs/ Delete this comment when you're finished with it. -->
+
+## Context
+
+Provide some information about your context and data here.
+
+## An Insight
+
+Give an insight your group has developed about the data and context as a result of your work.
+
+Here is an example of a plot on the slide.
+```{r}
+#| label: fig-test
+#| fig-cap: "Example Plot"
+#| fig-alt: !expr get_alt_text(get_last_plot())
+
+library(ggplot2)
+data(diamonds)
+ggplot(
+  data = diamonds,
+  mapping = aes(x = clarity, y = price)
+) +
+  geom_boxplot() +
+  labs(
+    x = "Clarity",
+    y = "Price (USD)",
+    alt = "Side-by-side box plots of diamond price by clarity classification."
+  ) +
+  theme_bw()
+
+```
+
+## Additional Insight
+
+You may have additional insights but don't go crazy. Remember you only have ~5 minutes.
+
+## Current Challenge
+
+Describe a current challenge you're wrestling with and would like to hear some ideas from your peers about how to tackle.
+
+## References
+
+This is where you can put reference information for where you got your data. You do not need to spend any of your presentation time on this slide. If you cited any other published work in your presentation, include those references here as well.
