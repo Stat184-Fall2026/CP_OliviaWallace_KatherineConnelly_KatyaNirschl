@@ -6,20 +6,20 @@ lang: en
 The following checklists provide your team with an expanded listing of all elements necessary in your group project. You can keep track of what you have and have yet to complete by editing this file and placing an x inside of the square brackets at the start of each item (i.e., [x]).
 
 ## Initial Tasks for the Course Project
-- [ ] Checkpoint #1
-  - [ ] Form a team with 2 other individuals in your section of Stat 184. (Teams should be 3 people; some allowances may be made for 2- or 4-person teams only with the explicit permission of the instructor.)
-  - [ ] Complete the team contract form.
-  - [ ] Submit your team's contract to your instructor, completing CP #1.
-- [ ] Read through the Project Context and Guidelines.
+- [x] Checkpoint #1
+  - [x] Form a team with 2 other individuals in your section of Stat 184. (Teams should be 3 people; some allowances may be made for 2- or 4-person teams only with the explicit permission of the instructor.)
+  - [x] Complete the team contract form.
+  - [x] Submit your team's contract to your instructor, completing CP #1.
+- [x] Read through the Project Context and Guidelines.
 - [ ] Read through the Project Checklists (this document).
-- [ ] Checkpoint #2
-  - [ ] Brainstorm what you're interested in exploring and look for potential data sources. (See the [Data and Topics](#data-and-topics) for resources.)
-  - [ ] Locate appropriate data sources for your project. See the [Data Requirements](#data-requirements) section for important restrictions.
-  - [ ] Complete the CP #2 assignment in MyOpenMath; be sure to talk with your instructor to get the code.
+- [x] Checkpoint #2
+  - [x] Brainstorm what you're interested in exploring and look for potential data sources. (See the [Data and Topics](#data-and-topics) for resources.)
+  - [x] Locate appropriate data sources for your project. See the [Data Requirements](#data-requirements) section for important restrictions.
+  - [x] Complete the CP #2 assignment in MyOpenMath; be sure to talk with your instructor to get the code.
 - [ ] Checkpoint #3
-  - [ ] Create a repo using the template repo. Name your repo `CP_Name1_Name2_Name3` where `Name#` is replaced with the names of each team member.
-  - [ ] The owner of the repo should be the `Stat184-Fall2026` organization. 
-  - [ ] Make sure that each team member has access to the repo.
+  - [x] Create a repo using the template repo. Name your repo `CP_Name1_Name2_Name3` where `Name#` is replaced with the names of each team member.
+  - [x] The owner of the repo should be the `Stat184-Fall2026` organization. 
+  - [x] Make sure that each team member has access to the repo.
   - [ ] Complete the CP #3 assignment in MyOpenMath; be sure to talk with your instructor to get the code.
 
 ## Planning
@@ -34,7 +34,7 @@ The following checklists provide your team with an expanded listing of all eleme
 <mark>Reminder:</mark> you may not use any generative AI tools (including agents) to prepare, critique, improve, finalize, etc. your plan, in part or in whole.
 
 ## Coding/Executing Tasks
-- [ ] Check your data and perform any necessary data tidying, wrangling, and cleaning.
+- [x] Check your data and perform any necessary data tidying, wrangling, and cleaning.
 - [ ] Make sure that all code chunks have headers that include who was the lead code writer and who reviewed the code.
 - [ ] All code should be written according to a Style Guide of your choice. List this Style Guide as a code comment in your first code chunk.
   - [ ] *Each* team member must take the lead role for at least two code chunks and be the reviewer for each other member.
