@@ -3,15 +3,10 @@
 library(rvest)
 library(tidyverse)
 
-url <- "https://www.bls.gov/charts/employment-situation/civilian-unemployment-rate.htm"
-
-page <- read_html(url)
-
-unemployment_raw <- page |>
-  html_elements("table") |>
-  html_table()
+unemployment_raw <- read_csv("unemployment_rates.csv")
 
 View(unemployment_raw)
+
 
 ## Scrape the Inflation data----
 
