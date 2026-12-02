@@ -57,7 +57,12 @@ unemployment_tidy <- unemployment_raw |>
     ) |>
   mutate(
     Year = as.integer(Year)
-  )
+  ) |>
+  rename(
+    "unemployment_value" = "Value"
+  ) |>
+  slice(1:129) |>
+  slice(-118)
 
 View(unemployment_tidy)
 
@@ -74,7 +79,12 @@ underemployment_tidy <- underemployment_raw |>
   ) |> 
   mutate(
     Value = parse_number(Value)
-  )
+  ) |>
+  rename(
+    "underemployment_value" = "Value"
+  ) |>
+  slice(1:129) |>
+  slice(-118)
 
 View(underemployment_tidy)
 
@@ -90,10 +100,47 @@ inflation_tidy <- inflation_raw |>
   mutate(
     Year = as.integer(Year)
   ) |> 
-  filter(!is.na(Year))
+  filter(!is.na(Year)) |>
+  rename(
+    "inflation_value" = "Value"
+  ) |>
+  slice(1:129) |>
+  slice(-118)
 
 View(inflation_tidy)
 
 
 ## 2d. Tidy the Federal Funds data
+
+fed_funds_tidy <- fed_funds_raw |>
+  separate_wider_delim(
+    cols = DATE,
+    delim = "-",
+    names = c("Year", "Month", "Day")
+  ) |>
+  select(-3) |>
+  mutate(
+    Month = case_when(
+      Month == "01" ~ "Jan",
+      Month == "02" ~ "Feb",
+      Month == "03" ~ "Mar",
+      Month == "04" ~ "Apr",
+      Month == "05" ~ "May",
+      Month == "06" ~ "Jun",
+      Month == "07" ~ "Jul",
+      Month == "08" ~ "Aug",
+      Month == "09" ~ "Sep",
+      Month == "10" ~ "Oct",
+      Month == "11" ~ "Nov",
+      Month == "12" ~ "Dec"
+    )
+      ) |>
+  rename(
+    "fed_fund_value" = "VALUE"
+  ) |>
+  filter(Year >= 2016) |>
+  slice(1:129) |>
+  slice(-118)
+
+View(fed_funds_tidy)
   
