@@ -44,6 +44,12 @@ fed_funds_raw <- fed_funds_page[[2]]
 
 View(fed_funds_raw)
 
+## 1e. Scrape the Extended Inflation data
+
+extended_inflation_raw <- read_csv("inflation.csv")
+
+View(extended_inflation_raw)
+
 #### Step 2: Tidy all data----
 
 ## 2a. Tidy the unemployment data
@@ -143,4 +149,19 @@ fed_funds_tidy <- fed_funds_raw |>
   slice(-118)
 
 View(fed_funds_tidy)
+
+## 2e. Tidy the extended inflation data
+
+extended_inflation_tidy <- extended_inflation_raw |> 
+  select("Month", "All items", "Food at home", "Energy", "All items less food and energy") |> 
+  separate_wider_delim(
+    cols = "Month",
+    delim = " ",
+    names = c("Month", "Year")
+  ) |> 
+  filter(Year >= 2016) |> 
+  drop_na() |> 
+  relocate(Month, .after = Year)
+
+View(extended_inflation_tidy)
   
