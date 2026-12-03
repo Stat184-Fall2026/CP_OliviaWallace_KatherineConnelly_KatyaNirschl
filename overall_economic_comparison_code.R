@@ -179,7 +179,7 @@ economic_data <- full_join(
   x = join_1,
   y = join_2,
   by = join_by(Year == Year, Month == Month)
-)
+) 
 
 #### Step 4: Create Table
 
@@ -208,7 +208,78 @@ average_data |>
     html_font = "sans-serif"
   )
 
+#### Step 5: Create Plot
 
+## 5a. Prepare Data for Graph
+
+line_data <- economic_data |>
+  pivot_longer(
+    cols = c("unemployment_value", "underemployment_value", "inflation_value", 
+             "fed_fund_value"),
+    names_to = "stat",
+    values_to = "rate"
+  ) |> mutate(
+    Month = case_when(
+      Month == "Jan" ~ .000,
+      Month == "Feb" ~ .0833,
+      Month == "Mar" ~ .1667,
+      Month == "Apr" ~ .25,
+      Month == "May" ~ .3333,
+      Month == "Jun" ~ .4167,
+      Month == "Jul" ~ .5,
+      Month == "Aug" ~ .5833,
+      Month == "Sep" ~ .6667,
+      Month == "Oct" ~ .75,
+      Month == "Nov" ~ .8333,
+      Month == "Dec" ~ .9167
+    ) ) |>
+  mutate(Year = Year + Month) |>
+  select(-2)
+  
+
+point_data <- average_data |>
+  pivot_longer(
+    cols = 2:5,
+    names_to = "stat",
+    values_to = "rate"
+  )
+
+ggplot() + 
+  geom_line(data = line_data,
+            mapping = aes(
+              x = Year,
+              y = rate,
+              color = stat,
+              linetype = stat,
+            ),
+            linewidth = .7
+            ) +
+  geom_point(
+    data = point_data,
+    mapping = aes(
+      x = Year,
+      y = rate,
+      color = stat,
+      shape = stat
+    ),
+    size = 2.5,
+    alpha = .7
+  ) +
+  scale_color_manual(values = c("#efc86e", "#6f9969", "#aab5d5", "#454a74")) +
+  labs(
+    title = "How Dual Mandate affects the Federal Funds Rate",
+    x = "Year",
+    y = "Rate (%)",
+    color = "Indicators",
+    shape = "Indicators",
+    linetype = "Indicators",
+    alt = "A graph showing year on the x and rate on the y with four different economic indicators graphed."
+  ) +
+  scale_x_continuous(breaks = c(2016, 2018, 2020, 2022, 2024, 2026)) +
+  theme_bw() +
+  theme(legend.position = "bottom",
+        text = element_text(family = "serif"),
+        plot.title = element_text(face = "bold"))
 
 
 
