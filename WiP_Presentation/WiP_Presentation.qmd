@@ -1,11 +1,11 @@
 ---
-title: "Your Title"
+title: "Economic Analysis"
 subtitle: "A Work-in-Progress Presentation"
 authors:
-  - "Author 1"
-  - "Author 2"
-  - "Author 3"
-format: 
+  - "Olivia Wallace"
+  - "Katya Nirschl"
+  - "Katherine Connelly"
+format:
   revealjs:
     embed-resources: true
     theme: simple
@@ -14,7 +14,17 @@ format:
 
 <!-- You can customize the revealjs options. I've attempted to highlight some of the keywords to help you. Check out the Reveal JS Quarto guide for more details, options, and examples: https://quarto.org/docs/presentations/revealjs/ Delete this comment when you're finished with it. -->
 
-## Context
+```{r}
+#| label: loadPackages
+
+library(ggplot2)
+library(kableExtra)
+library(rvest)
+library(tidyverse)
+
+```
+
+## Background
 
 Provide some information about your context and data here.
 
@@ -44,14 +54,13 @@ ggplot(
 
 ```
 
-<<<<<<< Updated upstream
-=======
 ## Unemployment Rate Comparisons 
 
 ## Inflation 
 
 ## Overall Rate Comparisons
 
+dev_olivia
 ```{r}
 #| label: loadData
 
@@ -342,7 +351,9 @@ ggplot() +
 ```
 
 
->>>>>>> Stashed changes
+Stashed changes
+
+main
 ## Additional Insight
 
 You may have additional insights but don't go crazy. Remember you only have ~5 minutes.
