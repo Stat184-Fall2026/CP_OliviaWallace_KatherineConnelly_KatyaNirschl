@@ -18,7 +18,7 @@ testTable <- testBLS |>
 ## Keep the months row, and columns Men and Women
 
 testTable2 <- testTable[[1]] |>
-  select(Month, White, `Black or African American`, Asian, `Hispanic or Latino`)
+  select(Month, Total, White, `Black or African American`, Asian, `Hispanic or Latino`)
 
 # Start the table at Jan 2016
 
