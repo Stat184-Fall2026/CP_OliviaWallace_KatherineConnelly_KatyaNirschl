@@ -14,6 +14,16 @@ format:
 
 <!-- You can customize the revealjs options. I've attempted to highlight some of the keywords to help you. Check out the Reveal JS Quarto guide for more details, options, and examples: https://quarto.org/docs/presentations/revealjs/ Delete this comment when you're finished with it. -->
 
+```{r}
+#| label: loadPackages
+
+library(ggplot2)
+library(kableExtra)
+library(rvest)
+library(tidyverse)
+
+```
+
 ## Background
 
 Provide some information about your context and data here.
