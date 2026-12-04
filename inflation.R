@@ -3,6 +3,7 @@
 library(rvest)
 library(tidyverse)
 library(patchwork)
+library(kableExtra)
 
 ## 2.
 
@@ -46,9 +47,21 @@ extended_inflation_tidy <- extended_inflation_raw |>
 
 View(extended_inflation_tidy)
 
-## 5 Create visualizations----
+## 5. Create table ----
 
-## 5.1 Creat plot 1: box plot of SD of all items, food, energy, and core
+ extended_inflation_tidy|>
+  kable(caption = "Rates of Inflation for the Past 10 Years") |>
+  kable_styling(
+    "striped",
+    position = "center",
+    html_font = "sans-serif"
+  )
+
+View(inflation_data)
+
+## 6 Create visualizations----
+
+## 6.1 Creat plot 1: box plot of SD of all items, food, energy, and core
 
 inflation_boxplot <- extended_inflation_tidy |>
   summarise(
@@ -85,7 +98,7 @@ inflation_boxplot <- extended_inflation_tidy |>
     legend.position = "bottom"
   )
 
-## 5.2 Create line plot of Headline vs core
+## 6.2 Create line plot of Headline vs core
 
 inflation_line <- extended_inflation_tidy |> 
   ggplot(
@@ -109,7 +122,7 @@ inflation_line <- extended_inflation_tidy |>
     legend.position = "bottom"
   )
   
-## 5.3 Present them side by side
+## 6.3 Present them side by side
 
 inflation_boxplot + inflation_line +
   plot_annotation(
