@@ -25,21 +25,30 @@ library(tidyverse)
 ```
 
 ## Background
+The Federal Funds rate is set by the Federal Open Market Committee, and it is an
+important factor of U.S. monetary policy.
+  
+The dual mandate is the primary economic goals set by congress:
 
-Provide some information about your context and data here.
+  1. Maximum employment 
+  
+  2. Stable prices
+  
+  
+We will look into data that gives us insight on employment, inflation, then see 
+what trends exist between all rates.
 
 ## An Insight
 
-Give an insight your group has developed about the data and context as a result of your work.
+Unemployment is inversely correlated with the federal funds rate, while inflation is positively correlated with it. However, that insight is quite generalized, because so many factors go into both the unemployment and inflation rates. Let us look into that further. 
 
 ## Unemployment Rate Comparisons 
 
-## Volatility of Headline vs. Core Inflation----
-
-## Scrape Inflation Data
 ```{r}
 #| label: inflation-data
 #| include: false
+
+## Scrape Inflation Data
 
 ## Read Inflation csv
 extended_inflation_raw <- read_csv("inflation.csv")
@@ -69,31 +78,7 @@ extended_inflation_tidy <- extended_inflation_raw |>
   drop_na()
 ```
 
-## Inflation Table 
-```{r}
-#| label: tbl-inflation
-#| echo: false
-
-extended_inflation_tidy |>
-  filter(month(Date) == 1) |>
-  mutate(Year = year(Date)) |>
-  select(Year, Headline, Core) |>
-  kable(
-    caption = "Rates of Inflation for the Past 10 Years",
-    col.names = c("Year", "Headline (%)", "Core (%)")
-  ) |>
-  kable_styling(
-    "striped",
-    position = "center",
-    html_font = "sans-serif",
-    font_size = 20
-  )
-```
-
-
-```
-
-## Inflation Summary Table
+## Standard Deviation of Inflation Rates
 ```{r}
 #| label: tbl-inflation-summary
 #| echo: false
@@ -121,16 +106,104 @@ extended_inflation_tidy |>
     "striped",
     position = "center",
     html_font = "sans-serif",
-    font_size = 30
+    font_size = 40
   )
 ```
+
+## Headline vs. Core Inflation Rates
+
+```{r}
+#| label: tbl-inflation
+#| echo: false
+
+extended_inflation_tidy |>
+  filter(month(Date) == 1) |>
+  mutate(Year = year(Date)) |>
+  select(Year, Headline, Core) |>
+  kable(
+    caption = "Headline and Core Rates of Inflation for the Past 10 Years",
+    col.names = c("Year", "Headline (%)", "Core (%)")
+  ) |>
+  kable_styling(
+    "striped",
+    position = "center",
+    html_font = "sans-serif",
+    font_size = 25
+  )
 ```
 
-#### Inflation Plot
+
+## Why Headline Inflation Is More Volatile Than Core Inflation
 ```{r}
 #| label: fig-inflation
-#| fig-cap: "Why Headline Inflation is More Volatile Than Core Inflation"
+#| echo: false
+#| fig-subcap:
+#|   - "Standard deviation of each inflation measure"
+#|   - "Headline and core inflation over time"
+#| fig-alt:
+#|   - "Bar chart of the standard deviation of four inflation measures, with energy the highest, then food, headline, and core the lowest."
+#|   - "Line chart of headline and core inflation from 2016 to 2026, with headline more unstable than core."
+#| layout-ncol: 2
+#| fig-show: hold
+#| fig-width: 6
+#| fig-height: 5
 
+measure_colors <- c(
+  Headline = "#454a74",
+  Core = "#6f9969",
+  Food = "#aab5d5",
+  Energy = "#efc86e"
+)
+
+## Sub-figure 1: volatility bar chart ----
+inflation_boxplot <- extended_inflation_tidy |>
+  summarise(
+    Headline = sd(Headline),
+    Energy = sd(Energy),
+    Food = sd(Food),
+    Core = sd(Core)
+  ) |>
+  pivot_longer(
+    cols = everything(),
+    names_to = "Measure",
+    values_to = "SD"
+  ) |>
+  mutate(
+    Measure = factor(Measure, levels = c("Headline", "Food", "Energy", "Core"))
+  ) |>
+  ggplot(aes(x = Measure, y = SD, fill = Measure)) +
+  geom_col() +
+  scale_fill_manual(values = measure_colors) +
+  labs(
+    x = "Inflation Measure",
+    y = "Standard Deviation"
+  ) +
+  theme_bw() +
+  theme(
+    text = element_text(family = "serif"),
+    legend.position = "bottom"
+  )
+
+## Sub-figure 2: headline vs core line plot ----
+inflation_line <- extended_inflation_tidy |>
+  ggplot(aes(x = Date)) +
+  geom_line(aes(y = Headline, color = "Headline"), linewidth = .8) +
+  geom_line(aes(y = Core, color = "Core"), linewidth = .8, linetype = "dashed") +
+  scale_color_manual(values = measure_colors) +
+  scale_x_date(date_breaks = "2 years", date_labels = "%Y") +
+  labs(
+    x = "Year",
+    y = "Inflation Rate (%)",
+    color = "Measure"
+  ) +
+  theme_bw() +
+  theme(
+    text = element_text(family = "serif"),
+    legend.position = "bottom"
+  )
+
+inflation_boxplot
+inflation_line
 
 ```
 
