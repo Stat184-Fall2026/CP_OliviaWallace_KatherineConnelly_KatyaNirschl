@@ -12,7 +12,6 @@ format:
     transition: fade
 ---
 
-<!-- You can customize the revealjs options. I've attempted to highlight some of the keywords to help you. Check out the Reveal JS Quarto guide for more details, options, and examples: https://quarto.org/docs/presentations/revealjs/ Delete this comment when you're finished with it. -->
 
 ```{r}
 #| label: loadPackages
@@ -27,11 +26,21 @@ library(chromote)
 
 ## Background
 
-Provide some information about your context and data here.
+The Federal Funds rate is set by the Federal Open Market Committee, and it is an
+important factor of U.S. monetary policy.
+
+The dual mandate is the primary economic goals set by congress:
+
+ 1. Maximum employment 
+
+ 2. Stable prices
+
+We will look into data that gives us insight on employment, inflation, then see 
+what trends exist between all rates.
 
 ## An Insight
 
-Give an insight your group has developed about the data and context as a result of your work.
+Unemployment is inversely correlated with the federal funds rate, while inflation is positively correlated with it. However, that insight is quite generalized, because so many factors go into both the unemployment and inflation rates. Let us look into that further.
 
 ## Unemployment Rates Table
 
@@ -198,7 +207,7 @@ extended_inflation_tidy |>
 
 ```
 
-## Overall Rate Comparisons
+## Overall Rate Comparisons Table
 
 ```{r}
 #| label: loadData
@@ -431,7 +440,7 @@ average_data |>
     font_size = 25
   )
 ```
-## Overall Rate Comparisons Continued
+## Overall Rate Comparisons Graph
 
 ```{r}
 #| label: fig-rateComparisons
