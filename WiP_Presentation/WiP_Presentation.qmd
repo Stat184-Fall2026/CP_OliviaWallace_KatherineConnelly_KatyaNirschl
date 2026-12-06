@@ -6,11 +6,6 @@ authors:
   - "Olivia Wallace"
   - "Katya Nirschl"
   - "Katherine Connelly"
-=======
-  - "Author 1"
-  - "Author 2"
-  - "Author 3"
->>>>>>> Stashed changes
 format:
   revealjs:
     embed-resources: true
@@ -20,6 +15,20 @@ format:
 
 <!-- You can customize the revealjs options. I've attempted to highlight some of the keywords to help you. Check out the Reveal JS Quarto guide for more details, options, and examples: https://quarto.org/docs/presentations/revealjs/ Delete this comment when you're finished with it. -->
 
+<<<<<<< Updated upstream
+=======
+```{r}
+#| label: loadPackages
+
+library(ggplot2)
+library(kableExtra)
+library(rvest)
+library(tidyverse)
+library(knitr)
+
+```
+
+>>>>>>> Stashed changes
 ## Background
 
 Provide some information about your context and data here.
@@ -51,6 +60,78 @@ ggplot(
 ```
 
 ## Unemployment Rate Comparisons 
+
+```{r}
+# Open the Unemployment table 
+
+testBLS <- read_html_live(
+  url = "https://www.bls.gov/charts/employment-situation/civilian-unemployment-rate.htm"
+)
+
+testBLS$view()
+
+testTable <- testBLS |>
+  html_elements(css = "table") |>
+  html_table() 
+
+# Turn the table into a readable table 
+## Keep the months row, and columns Men and Women
+
+testTable2 <- testTable[[1]] |>
+  select(Month, Total, White, `Black or African American`, Asian, `Hispanic or Latino`)
+
+# Start the table at Jan 2016
+
+testTable2 <- testTable2 |>
+  filter(!grepl("2006|2007|2008|2009|2010|2011|2012|2013|2014|2015", Month))
+
+# Get rid of Oct 2025 and 2026
+
+testTable2 <- testTable2 |>
+  filter(Month != "Oct 2025")
+testTable2 <- testTable2 |>
+  filter(Month != "Oct 2026")
+
+# Open Table 2
+
+kable(testTable2) |>
+  kableExtra::kable_styling(bootstrap_options = "striped")
+```
+
+## Unemployment Graph 
+```{r}
+#| label: fig-Unemployment
+#| fig-cap: "Example Plot"
+#| fig-alt: !expr get_alt_text(get_last_plot()
+
+kable(testTable2) |>
+  kableExtra::kable_styling(bootstrap_options = "striped")
+
+# Graph: unemployment rate by group over time
+
+unemp_long <- testTable2 |>
+  mutate(across(-Month, as.numeric)) |>
+  pivot_longer(cols = -Month,
+               names_to = "Race",
+               values_to = "Rate")
+
+unemp_long$Date <- as.Date(paste("01", unemp_long$Month), format = "%d %b %Y")
+
+ggplot(unemp_long, aes(x = Date, y = Rate, color = Race, shape = Race)) +
+  geom_point() +
+  scale_color_manual(values = c("Total" = "#efc86e",
+                                "White" = "#97c684",
+                                "Black or African American" = "#6f9969",
+                                "Asian" = "#454a74",
+                                "Hispanic or Latino" = "#aab5d5")) +
+  labs(title = "Unemployment Rate by Race, Jan 2016 to Present",
+       x = "Month",
+       y = "Unemployment Rate (%)") +
+  theme_bw() +
+theme(legend.position = "bottom",
+      text = element_text(family = "serif"),
+      plot.title = element_text(face = "bold"))
+```
 
 ## Inflation 
 
