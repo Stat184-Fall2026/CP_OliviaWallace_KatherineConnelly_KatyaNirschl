@@ -21,6 +21,7 @@ library(ggplot2)
 library(kableExtra)
 library(rvest)
 library(tidyverse)
+library(chromote)
 
 ```
 
@@ -32,9 +33,8 @@ Provide some information about your context and data here.
 
 Give an insight your group has developed about the data and context as a result of your work.
 
-## Unemployment Rate Comparisons 
+## Unemployment Rates Table
 
-### Scrape and Make a Unemployment Table
 ```{r}
 # Open the Unemployment table 
 
@@ -72,10 +72,9 @@ kable(testTable2) |>
   kableExtra::kable_styling(bootstrap_options = "striped")
 ```
 
-### Make Unemployment Graph
+## Unemployment Rates Graph
 ```{r}
-kable(testTable2) |>
-  kableExtra::kable_styling(bootstrap_options = "striped")
+
 
 # Graph: unemployment rate by group over time
 
@@ -158,9 +157,6 @@ extended_inflation_tidy |>
   )
 ```
 
-
-```
-
 ## Inflation Summary Table
 ```{r}
 #| label: tbl-inflation-summary
@@ -192,7 +188,6 @@ extended_inflation_tidy |>
     font_size = 30
   )
 ```
-```
 
 #### Inflation Plot
 ```{r}
@@ -201,13 +196,6 @@ extended_inflation_tidy |>
 
 
 ```
-
-
-## Overall Rate Comparisons
-
-## Unemployment Rate Comparisons 
-
-## Inflation 
 
 ## Overall Rate Comparisons
 
@@ -441,7 +429,7 @@ average_data |>
     html_font = "sans-serif",
     font_size = 25
   )
-
+```
 ## Overall Rate Comparisons Continued
 
 ```{r}
@@ -496,4 +484,12 @@ Describe a current challenge you're wrestling with and would like to hear some i
 
 ## References
 
-This is where you can put reference information for where you got your data. You do not need to spend any of your presentation time on this slide. If you cited any other published work in your presentation, include those references here as well.
+Bureau of Labor Statistics Data. (n.d.). Data.Bls.Gov. Retrieved December 6, 2026, from https://data.bls.gov/timeseries/CUUR0000SA0L1E?output_view=pct_12mths
+
+Table A-15. alternative measures of labor underutilization. (n.d.). Www.Bls.Gov. Retrieved December 6, 2026, from https://www.bls.gov/webapps/legacy/cpsatab15.htm
+
+Table data - federal funds effective rate | FRED | St. Louis Fed. (2024). Stlouisfed.Org. https://fred.stlouisfed.org/data/FEDFUNDS
+
+U.S. BUREAU OF LABOR STATISTICS. (2025). 12-Month percentage change, consumer price index, selected categories. U.S. Bureau of Labor Statistics. https://www.bls.gov/charts/consumer-price-index/consumer-price-index-by-category-line-chart.htm
+
+U.S. Bureau of Labor Statistics. (2025). Civilian unemployment rate. U.S. Bureau of Labor Statistics. Bls.Gov. https://www.bls.gov/charts/employment-situation/civilian-unemployment-rate.htm
