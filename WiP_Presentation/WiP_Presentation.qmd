@@ -75,16 +75,17 @@ testTable2 <- testTable2 |>
 testTable2 <- testTable2 |>
   filter(Month != "Oct 2026") 
 
+ # Create a table with one month per year
+testTable3 <- testTable2 |>
+  filter(grepl("^Jan", Month))
 
-# Open Table 2
-
-kable(testTable2) |>
+# Display table with one month per year
+kable(testTable3) |>
   kableExtra::kable_styling(bootstrap_options = "striped", font_size = 25)
 ```
 
 ## Unemployment Rates Graph
 ```{r}
-
 
 # Graph: unemployment rate by group over time
 
