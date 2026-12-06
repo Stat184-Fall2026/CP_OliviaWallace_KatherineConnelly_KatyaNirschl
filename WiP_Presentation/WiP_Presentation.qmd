@@ -113,7 +113,6 @@ theme(legend.position = "bottom",
 ```
 ## Volatility of Headline vs. Core Inflation----
 
-## Scrape Inflation Data
 ```{r}
 #| label: inflation-data
 #| include: false
@@ -146,58 +145,58 @@ extended_inflation_tidy <- extended_inflation_raw |>
   drop_na()
 ```
 
-## Inflation Table 
-```{r}
-#| label: tbl-inflation
-#| echo: false
+## Standard Deviation of Inflation Rates
 
-extended_inflation_tidy |>
-  filter(month(Date) == 1) |>
-  mutate(Year = year(Date)) |>
-  select(Year, Headline, Core) |>
-  kable(
-    caption = "Rates of Inflation for the Past 10 Years",
-    col.names = c("Year", "Headline (%)", "Core (%)")
-  ) |>
-  kable_styling(
-    "striped",
-    position = "center",
-    html_font = "sans-serif",
-    font_size = 20
-  )
-```
-
-## Inflation Summary Table
 ```{r}
 #| label: tbl-inflation-summary
 #| echo: false
-
 extended_inflation_tidy |>
-  pivot_longer(
-    cols = c(Headline, Food, Energy, Core),
-    names_to = "Measure",
-    values_to = "Rate"
-  ) |>
-  summarise(
-    SD = sd(Rate),
-    .by = Measure
-  ) |>
-  mutate(
-    Measure = factor(Measure, levels = c("Headline", "Food", "Energy", "Core"))
-  ) |>
-  arrange(Measure) |>
-  kable(
-    caption = "Volatility of Inflation Measures, 2016-2026",
-    digits = 2,
-    col.names = c("Measure", "Standard Deviation")
-  ) |>
-  kable_styling(
-    "striped",
-    position = "center",
-    html_font = "sans-serif",
-    font_size = 30
-  )
+pivot_longer(
+cols = c(Headline, Food, Energy, Core),
+names_to = "Measure",
+values_to = "Rate"
+) |>
+summarise(
+SD = sd(Rate),
+.by = Measure
+) |>
+mutate(
+Measure = factor(Measure, levels = c("Headline", "Food", "Energy", "Core"))
+) |>
+arrange(Measure) |>
+kable(
+caption = "Volatility of Inflation Measures, 2016-2026",
+digits = 2,
+col.names = c("Measure", "Standard Deviation")
+) |>
+kable_styling(
+"striped",
+position = "center",
+html_font = "sans-serif",
+font_size = 40
+)
 ```
+## Headline vs. Core Inflation Rates
+
+```{r}
+#| label: tbl-inflation
+#| echo: false
+extended_inflation_tidy |>
+filter(month(Date) == 1) |>
+mutate(Year = year(Date)) |>
+select(Year, Headline, Core) |>
+kable(
+caption = "Headline and Core Rates of Inflation for the Past 10 Years",
+col.names = c("Year", "Headline (%)", "Core (%)")
+) |>
+kable_styling(
+"striped",
+position = "center",
+html_font = "sans-serif",
+font_size = 25
+)
+```
+
 
 #### Inflation Plot
 ```{r}
@@ -483,14 +482,6 @@ ggplot() +
         plot.title = element_text(face = "bold"))
 
 ```
-
-## Additional Insight
-
-You may have additional insights but don't go crazy. Remember you only have ~5 minutes.
-
-## Current Challenge
-
-Describe a current challenge you're wrestling with and would like to hear some ideas from your peers about how to tackle.
 
 ## References
 
