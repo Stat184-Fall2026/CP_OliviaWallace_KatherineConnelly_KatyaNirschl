@@ -56,23 +56,88 @@ ggplot(
 
 ## Unemployment Rate Comparisons 
 
+## Volatility of Headline vs. Core Inflation----
+
+## Scrape Inflation Data
+```{r}
+#| label: inflation-data
+#| include: false
+
+## Read Inflation csv
+extended_inflation_raw <- read_csv("inflation.csv")
+
+## Tidy the extended inflation data----
+
+extended_inflation_tidy <- extended_inflation_raw |>
+  rename(
+    Core = `All items less food and energy`, 
+    Headline = `All items`
+  ) |>
+  ## Format dates like Year-Month-Day
+  mutate(
+    Date = as.Date(paste("01", Month), format = "%d %b %Y")
+  ) |>
+  ## Only need data starting in 2016
+  filter(Date >= as.Date("2016-01-01")) |>
+  ## Keep only 5 columns 
+  select(Date, Headline, Food, Energy, Core) |>
+  mutate(
+    Headline = parse_number(Headline),
+    Core = parse_number(Core),
+    Food = parse_number(Food),
+    Energy = parse_number(Energy)
+  ) |>
+  ## Get rid of NA values
+  drop_na()
+```
+
+## Inflation Table 
+```{r}
+#| label: tbl-inflation
+#| fig-cap: ""
+#| fig-pos: "H"
+
+
+extended_inflation_tidy|>
+  kable(
+    caption = "Rates of Inflation for the Past 10 Years") |>
+  kable_styling(
+    "striped",
+    position = "center",
+    html_font = "sans-serif"
+  )
+
+
+```
+
+#### Inflation Plot
+```{r}
+#| label: fig-inflation
+#| fig-cap: "Why Headline Inflation is More Volatile Than Core Inflation"
+#| fig-alt: !expr get_alt_text(get_last_plot())
+
+
+```
+
+
+## Overall Rate Comparisons
+
+## Unemployment Rate Comparisons 
+
 ## Inflation 
 
 ## Overall Rate Comparisons
 
-dev_olivia
 ```{r}
 #| label: loadData
 
 unemployment_raw <- read_csv("unemployment_rates.csv")
 
-View(unemployment_raw)
 
 ## 1b. Scrape the Under**employment data
 
 underemployment_raw <- read_csv("U6_underemployment_rates.csv")
 
-View(underemployment_raw)
 
 ## 1c. Scrape the Inflation data
 
@@ -86,22 +151,16 @@ inflation_page <- page |>
 
 inflation_raw <- inflation_page[[2]]
 
-View(inflation_raw)
 
 
 ## 1d. Scrape the Federal Funds Data
 
-url <- "https://fred.stlouisfed.org/data/fedfunds"
 
-page <- read_html(url)
+fed_funds_raw <- read.csv(
+  "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS"
+)
 
-fed_funds_page <- page |>
-  html_elements("table") |>
-  html_table()
 
-fed_funds_raw <- fed_funds_page[[2]]
-
-View(fed_funds_raw)
 
 #### Step 2: Tidy all data----
 
@@ -126,7 +185,6 @@ unemployment_tidy <- unemployment_raw |>
     unemployment_value = as.numeric(unemployment_value)
   )
 
-View(unemployment_tidy)
 
 ## 2b. Tidy the underemployment data 
 
@@ -148,7 +206,6 @@ underemployment_tidy <- underemployment_raw |>
   slice(1:129) |>
   slice(-118)
 
-View(underemployment_tidy)
 
 ## 2c. Tidy the inflation data
 
@@ -172,14 +229,13 @@ inflation_tidy <- inflation_raw |>
     inflation_value = as.numeric(inflation_value)
   )
 
-View(inflation_tidy)
 
 
 ## 2d. Tidy the Federal Funds data
 
 fed_funds_tidy <- fed_funds_raw |>
   separate_wider_delim(
-    cols = DATE,
+    cols = observation_date,
     delim = "-",
     names = c("Year", "Month", "Day")
   ) |>
@@ -204,13 +260,12 @@ fed_funds_tidy <- fed_funds_raw |>
     )
   ) |>
   rename(
-    "fed_fund_value" = "VALUE"
+    "fed_fund_value" = "FEDFUNDS"
   ) |>
   filter(Year >= 2016) |>
   slice(1:129) |>
   slice(-118)
 
-View(fed_funds_tidy)
 
 #### Step 3: Join Data Frames
 
@@ -251,7 +306,7 @@ average_data <- economic_data |>
     underemployment_value = mean(underemployment_value),
     inflation_value = mean(inflation_value),
     fed_fund_value = mean(fed_fund_value)
-    )
+  )
 
 #### Step 5: Create Graph Data
 
@@ -278,7 +333,6 @@ line_data <- economic_data |>
     ) ) |>
   mutate(Year = Year + Month) |>
   select(-2)
-  
 
 point_data <- average_data |>
   pivot_longer(
@@ -301,10 +355,9 @@ average_data |>
     "striped",
     position = "center",
     row_label_position = "ccccccccccc",
-    html_font = "sans-serif"
+    html_font = "sans-serif",
+    font_size = 25
   )
-
-```
 
 ## Overall Rate Comparisons Continued
 
@@ -320,7 +373,7 @@ ggplot() +
               linetype = stat,
             ),
             linewidth = .7
-            ) +
+  ) +
   geom_point(
     data = point_data,
     mapping = aes(
@@ -350,10 +403,6 @@ ggplot() +
 
 ```
 
-
-Stashed changes
-
-main
 ## Additional Insight
 
 You may have additional insights but don't go crazy. Remember you only have ~5 minutes.
