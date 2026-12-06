@@ -32,28 +32,6 @@ Provide some information about your context and data here.
 
 Give an insight your group has developed about the data and context as a result of your work.
 
-Here is an example of a plot on the slide.
-```{r}
-#| label: fig-test
-#| fig-cap: "Example Plot"
-#| fig-alt: !expr get_alt_text(get_last_plot())
-
-library(ggplot2)
-data(diamonds)
-ggplot(
-  data = diamonds,
-  mapping = aes(x = clarity, y = price)
-) +
-  geom_boxplot() +
-  labs(
-    x = "Clarity",
-    y = "Price (USD)",
-    alt = "Side-by-side box plots of diamond price by clarity classification."
-  ) +
-  theme_bw()
-
-```
-
 ## Unemployment Rate Comparisons 
 
 ## Volatility of Headline vs. Core Inflation----
@@ -94,27 +72,64 @@ extended_inflation_tidy <- extended_inflation_raw |>
 ## Inflation Table 
 ```{r}
 #| label: tbl-inflation
-#| fig-cap: ""
-#| fig-pos: "H"
+#| echo: false
 
-
-extended_inflation_tidy|>
+extended_inflation_tidy |>
+  filter(month(Date) == 1) |>
+  mutate(Year = year(Date)) |>
+  select(Year, Headline, Core) |>
   kable(
-    caption = "Rates of Inflation for the Past 10 Years") |>
+    caption = "Rates of Inflation for the Past 10 Years",
+    col.names = c("Year", "Headline (%)", "Core (%)")
+  ) |>
   kable_styling(
     "striped",
     position = "center",
-    html_font = "sans-serif"
+    html_font = "sans-serif",
+    font_size = 20
   )
+```
 
 
+```
+
+## Inflation Summary Table
+```{r}
+#| label: tbl-inflation-summary
+#| echo: false
+
+extended_inflation_tidy |>
+  pivot_longer(
+    cols = c(Headline, Food, Energy, Core),
+    names_to = "Measure",
+    values_to = "Rate"
+  ) |>
+  summarise(
+    SD = sd(Rate),
+    .by = Measure
+  ) |>
+  mutate(
+    Measure = factor(Measure, levels = c("Headline", "Food", "Energy", "Core"))
+  ) |>
+  arrange(Measure) |>
+  kable(
+    caption = "Volatility of Inflation Measures, 2016-2026",
+    digits = 2,
+    col.names = c("Measure", "Standard Deviation")
+  ) |>
+  kable_styling(
+    "striped",
+    position = "center",
+    html_font = "sans-serif",
+    font_size = 30
+  )
+```
 ```
 
 #### Inflation Plot
 ```{r}
 #| label: fig-inflation
 #| fig-cap: "Why Headline Inflation is More Volatile Than Core Inflation"
-#| fig-alt: !expr get_alt_text(get_last_plot())
 
 
 ```
