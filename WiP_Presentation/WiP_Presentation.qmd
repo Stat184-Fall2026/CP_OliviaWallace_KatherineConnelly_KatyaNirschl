@@ -44,6 +44,77 @@ ggplot(
 
 ```
 
+<<<<<<< Updated upstream
+=======
+## Unemployment Rate Comparisons 
+
+## Volatility of Headline vs. Core Inflation----
+
+## Scrape Inflation Data
+```{r}
+#| label: inflation-data
+#| include: false
+
+## Read Inflation csv
+extended_inflation_raw <- read_csv("inflation.csv")
+
+## Tidy the extended inflation data----
+
+extended_inflation_tidy <- extended_inflation_raw |>
+  rename(
+    Core = `All items less food and energy`, 
+    Headline = `All items`
+  ) |>
+  ## Format dates like Year-Month-Day
+  mutate(
+    Date = as.Date(paste("01", Month), format = "%d %b %Y")
+  ) |>
+  ## Only need data starting in 2016
+  filter(Date >= as.Date("2016-01-01")) |>
+  ## Keep only 5 columns 
+  select(Date, Headline, Food, Energy, Core) |>
+  mutate(
+    Headline = parse_number(Headline),
+    Core = parse_number(Core),
+    Food = parse_number(Food),
+    Energy = parse_number(Energy)
+  ) |>
+  ## Get rid of NA values
+  drop_na()
+```
+
+## Inflation Table 
+```{r}
+#| label: tbl-inflation
+#| fig-cap: ""
+#| fig-pos: "H"
+
+
+extended_inflation_tidy|>
+  kable(
+    caption = "Rates of Inflation for the Past 10 Years") |>
+  kable_styling(
+    "striped",
+    position = "center",
+    html_font = "sans-serif"
+  )
+
+
+```
+
+#### Inflation Plot
+```{r}
+#| label: fig-inflation
+#| fig-cap: "Why Headline Inflation is More Volatile Than Core Inflation"
+#| fig-alt: !expr get_alt_text(get_last_plot())
+
+
+```
+
+
+## Overall Rate Comparisons
+
+>>>>>>> Stashed changes
 ## Additional Insight
 
 You may have additional insights but don't go crazy. Remember you only have ~5 minutes.
