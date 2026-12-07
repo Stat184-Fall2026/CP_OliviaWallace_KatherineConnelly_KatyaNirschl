@@ -1,0 +1,58 @@
+---
+title: "Economic Analaysis"
+subtitle: "A deeper look into economic rates"
+authors: 
+  - "Olivia Wallace"
+  - "Katya Nirschl"
+  - "Katherine Connelly"
+format: pdf
+editor: visual
+ech: false
+---
+
+## Introduction
+
+## Data Provinance 
+
+## FAIR and CARE
+
+## Case Attributes 
+
+## Unemployment 
+
+## Inflation
+
+## Overall
+
+## Discussion 
+
+## Author Contribution
+
+
+
+
+
+{{< pagebreak >}} 
+## References
+
+Bureau of Labor Statistics Data. (n.d.). Data.Bls.Gov. Retrieved December 6, 2026, from https://data.bls.gov/timeseries/CUUR0000SA0L1E?output_view=pct_12mths
+
+Table A-15. alternative measures of labor underutilization. (n.d.). Www.Bls.Gov. Retrieved December 6, 2026, from https://www.bls.gov/webapps/legacy/cpsatab15.htm
+
+Table data - federal funds effective rate | FRED | St. Louis Fed. (2024). Stlouisfed.Org. https://fred.stlouisfed.org/data/FEDFUNDS
+
+U.S. BUREAU OF LABOR STATISTICS. (2025). 12-Month percentage change, consumer price index, selected categories. U.S. Bureau of Labor Statistics. https://www.bls.gov/charts/consumer-price-index/consumer-price-index-by-category-line-chart.htm
+
+U.S. Bureau of Labor Statistics. (2025). Civilian unemployment rate. U.S. Bureau of Labor Statistics. Bls.Gov. https://www.bls.gov/charts/employment-situation/civilian-unemployment-rate.htm
+
+{{< pagebreak >}} 
+## GenAI usage 
+
+{{< pagebreak >}} 
+## Code Appendix
+```{r}
+#| label: codeAppend
+#| ref-label: !expr knitr::all_labels()
+#| echo: true
+#| eval: false
+```
