@@ -548,6 +548,10 @@ ggplot() +
         plot.title = element_text(face = "bold"))
 
 ```
+## Challenges
+
+So far, conflicts when pushing and pulling quarto documents to the main branch has been our biggest issue along with opening our data files in R.
+
 
 ## References
 
