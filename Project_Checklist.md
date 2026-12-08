@@ -11,25 +11,25 @@ The following checklists provide your team with an expanded listing of all eleme
   - [x] Complete the team contract form.
   - [x] Submit your team's contract to your instructor, completing CP #1.
 - [x] Read through the Project Context and Guidelines.
-- [ ] Read through the Project Checklists (this document).
+- [x] Read through the Project Checklists (this document).
 - [x] Checkpoint #2
   - [x] Brainstorm what you're interested in exploring and look for potential data sources. (See the [Data and Topics](#data-and-topics) for resources.)
   - [x] Locate appropriate data sources for your project. See the [Data Requirements](#data-requirements) section for important restrictions.
   - [x] Complete the CP #2 assignment in MyOpenMath; be sure to talk with your instructor to get the code.
-- [ ] Checkpoint #3
+- [x] Checkpoint #3
   - [x] Create a repo using the template repo. Name your repo `CP_Name1_Name2_Name3` where `Name#` is replaced with the names of each team member.
   - [x] The owner of the repo should be the `Stat184-Fall2026` organization. 
   - [x] Make sure that each team member has access to the repo.
-  - [ ] Complete the CP #3 assignment in MyOpenMath; be sure to talk with your instructor to get the code.
+  - [x] Complete the CP #3 assignment in MyOpenMath; be sure to talk with your instructor to get the code.
 
 ## Planning
 - [ ] Follow and apply the principles and elements of Open Science as well as PCIP.
 - [ ] Create (and update) a detailed plan for your project.
-  - [ ] Be sure to identify the three required products: [EDA Report](#eda-report), [GitHub Repo](#github-repo), and [Work-in-Progress Presentation](#work-in-progress-presentation).
-  - [ ] Incorporate details on who taking the lead role on each part.
-  - [ ] Incorporate details on who is going to be reviewing other's work at different stages.
+  - [x] Be sure to identify the three required products: [EDA Report](#eda-report), [GitHub Repo](#github-repo), and [Work-in-Progress Presentation](#work-in-progress-presentation).
+  - [x] Incorporate details on who taking the lead role on each part.
+  - [x] Incorporate details on who is going to be reviewing other's work at different stages.
   - [ ] Incorporate details on how you'll use version control.
-- [ ] Place a copy of your plan in your repo.
+- [x] Place a copy of your plan in your repo.
 
 <mark>Reminder:</mark> you may not use any generative AI tools (including agents) to prepare, critique, improve, finalize, etc. your plan, in part or in whole.
 
@@ -37,13 +37,13 @@ The following checklists provide your team with an expanded listing of all eleme
 - [x] Check your data and perform any necessary data tidying, wrangling, and cleaning.
 - [ ] Make sure that all code chunks have headers that include who was the lead code writer and who reviewed the code.
 - [ ] All code should be written according to a Style Guide of your choice. List this Style Guide as a code comment in your first code chunk.
-  - [ ] *Each* team member must take the lead role for at least two code chunks and be the reviewer for each other member.
+  - [x] *Each* team member must take the lead role for at least two code chunks and be the reviewer for each other member.
 - [ ] Conduct Exploratory Data Analysis
   - [ ] Prepare a reproducible report; see the [EDA Report Checklist](#eda-report) for more details.
-  - [ ] Create multiple data visualizations (tables and figures) that assist both the team and readers in understanding the data.
-    - [ ] Data visualizations should show a variety of your skills and geometries.
-    - [ ] *Each* team member should be the main author behind __at least one__ professional looking table (__not__ a raw data table).
-    - [ ] *Each* team member should be the main author behind __at least one__ professional looking plot/graph. The plots/graphs should not all be the same kind of plot/graph.
+  - [x] Create multiple data visualizations (tables and figures) that assist both the team and readers in understanding the data.
+    - [x] Data visualizations should show a variety of your skills and geometries.
+    - [x] *Each* team member should be the main author behind __at least one__ professional looking table (__not__ a raw data table).
+    - [x] *Each* team member should be the main author behind __at least one__ professional looking plot/graph. The plots/graphs should not all be the same kind of plot/graph.
 - [ ] Use GitHub appropriately; see the [GitHub Repo Checklist](#github-repo) for more details.
 
 
@@ -69,17 +69,17 @@ The primary product your team must produce is a reproducible Exploratory Data An
   - [ ] Your Analysis and Narrative: this is where you'll have your various tables and plots/graphs and have your narrative text that should enhance someone's understanding of the data and what we can learn from the data.
   - [ ] Discussion: your team should end your report with a synthesis of your prior narrative and include suggestions for where you might want to go next with any analyses and hypotheses (i.e., suggestions for future work).
   - [ ] An Author Contribution section where you list who did what. Draw on the [Contributor Role Taxonomy](https://credit.niso.org/) to help you.
-  - [ ] References section: You should properly cite any work you reference (including data) according to your choice of citation style. We've included files for APA7 and MLA9 as part of this template. If you want to use a different citation style, you will need download the CSL file from the [Zotero Style Respository](https://www.zotero.org/styles/) and include it in your team's repo.
+  - [x] References section: You should properly cite any work you reference (including data) according to your choice of citation style. We've included files for APA7 and MLA9 as part of this template. If you want to use a different citation style, you will need download the CSL file from the [Zotero Style Respository](https://www.zotero.org/styles/) and include it in your team's repo.
   - [ ] genAI Disclosure: if your team used genAI to generate alt text or long descriptions for any plot/graph, you must disclose and properly site that usage in this section. For *each* usage, you must cite all of the following:
     - Details on the which GenAI tool you used, including version information.
     - Date of the usage
     - The exact prompts you used, including any follow up prompts.
     - The exact response text generated by the tool.
-  - [ ] Code Appendix: Code should __only__ be found in a Code Appendix at the end for a PDF, not in the body of your report.
-- [ ] The report should be well organized with section headings.
+  - [x] Code Appendix: Code should __only__ be found in a Code Appendix at the end for a PDF, not in the body of your report.
+- [x] The report should be well organized with section headings.
 - [ ] Data visualizations should be appropriately sized--not too small and not too big.
   - [ ] Figures and Tables should have appropriate captions and appropriately cross-referenced in the body of your report.
-  - [ ] All figures should have Alt Text set.
+  - [x] All figures should have Alt Text set.
   - [ ] There should be narrative text helping readers to better understand what each visualization helps them to learn about the data and context.
 - [ ] Your report should contain narrative text (beyond explaining tables and figures) that explains the overall data story and context, helping the reader make sense of what is going on. That is, take the reader on a journey.
 
@@ -92,8 +92,8 @@ A second product your team must produce is an appropriate GitHub repository for 
 - [ ] Have a proper README file for the repo.
 - [ ] All files necessary to reproduce the team's analysis should be in the repo.
 - [ ] The main branch should be fully up-to-date at time of submission.
-- [ ] The team should use branches; there should be at least a main branch and one development ("dev") branch for each team member.
-- [ ] Each member must have at least five (5) commits with appropriate subjects/messages.
+- [x] The team should use branches; there should be at least a main branch and one development ("dev") branch for each team member.
+- [x] Each member must have at least five (5) commits with appropriate subjects/messages.
 - [ ] The team should use the Issues feature regularly and appropriately.
 - [ ] The team should appropriately use Pull Requests to merge branches; one member should make the Pull Request while another should review and approve the request.
 
@@ -103,11 +103,11 @@ A second product your team must produce is an appropriate GitHub repository for 
 
 A third product your team will produce is a __*short*__ presentation where you're team will share where you are in in your work. These presentations should be no more than 5 minutes in length.
 
-- [ ] Presentation slides using Quarto and the provided template.
-  - [ ] Briefly explain your context, what they are exploring.
-  - [ ] Share one (1) larger insight or two (2) smaller sights your team has had so far (include any data visualizations).
-  - [ ] Share one (1) challenge your team has encountered
-- [ ] Ensure that you're presentation file is part of your project repo.
+- [x] Presentation slides using Quarto and the provided template.
+  - [x] Briefly explain your context, what they are exploring.
+  - [x] Share one (1) larger insight or two (2) smaller sights your team has had so far (include any data visualizations).
+  - [x] Share one (1) challenge your team has encountered
+- [x] Ensure that you're presentation file is part of your project repo.
 
 <mark>Reminder:</mark> you may NOT use any generative AI tools (including agents) to prepare, critique, improve, finalize, etc. any part of your presentation.
 
