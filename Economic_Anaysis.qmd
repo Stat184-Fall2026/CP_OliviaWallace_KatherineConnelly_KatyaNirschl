@@ -1,6 +1,7 @@
 ---
-title: "Economic Analaysis"
-subtitle: "A deeper look into economic rates"
+title: "Economic Analysis"
+subtitle: "A deeper look into economic rates, and how they contribute to the 
+          Monetary Policy"
 authors: 
   - "Olivia Wallace"
   - "Katya Nirschl"
@@ -12,44 +13,103 @@ ech: false
 
 ## Introduction
 
-## Data Provinance 
+## Data Provinence
 
 ## FAIR and CARE
 
-## Case Attributes 
+## Case Attributes
 
-## Unemployment 
+## Unemployment
+
+```{r}
+#| label: tbl-unemployment
+#| echo: false
+```
+
+Long description: A black-and-white table titled “Unemployment Rates Table” lists 
+January unemployment rates from 2016 through 2026. Six columns show Month, Total, 
+White, Black or African American, Asian, and Hispanic or Latino. Thin horizontal 
+rules separate the rows; no vertical grid lines are visible. Rates are shown to 
+one decimal place, with no units specified. The Black or African American rate 
+is highest in each year shown. 
+
+```{r}
+#| label: fig-unemployment
+#| echo: false
+#| fig-alt: Scatter plot of monthly unemployment rates by race, 2016 to present, showing a sharp spike in 2020   followed by a decline and mostly lower rates thereafter.
+```
+
+Long description:
+A scatter plot shows monthly unemployment rates by race from January 2016 to the present. The horizontal axis is labeled “Month,” with years from 2016 through 2026; the vertical axis is labeled “Unemployment Rate (%)” and has gridlines at 5%, 10%, and 15%. Six marker styles distinguish the groups: Asian (navy circles), Black or African American (green triangles), Hispanic or Latino (light-blue squares), Total (gold plus signs), and White (green outlined squares with an X).
+
+Rates are mostly steady before 2020, with Black or African American rates generally highest and Asian rates among the lowest. Around 2020, all groups rise sharply; the plotted peaks range from about 13% to above 18%. Rates then decline through 2021 and remain mostly between about 2% and 6% afterward, with a modest rise for several groups around 2025–2026.
+
 
 ## Inflation
+```{r}
+#| label: tbl-inflation-summary
+#| echo: false
+```
+
+Long description: A black-and-white table on a white background titled “Standard Deviation of Inflation Rates.” Beneath the title, the subtitle reads “Table 1: Volatility of Inflation Measures, 2016–2026.” The two-column table lists inflation measures and their standard deviations: Headline, 2.05; Food, 2.81; Energy, 12.78; and Core, 1.43. Thin horizontal lines separate the column headings and rows.
+
+
+```{r}
+#| label: tbl-inflation
+#| echo: false
+```
+
+Long description: A black-and-white table on a white background compares headline and core inflation rates by year. A large title reads “Headline vs. Core Inflation Rates,” with the subtitle “Table 2: Headline and Core Rates of Inflation for the Past 10 Years.” The centered table has three columns—Year, Headline (%), and Core (%)—with thin horizontal rules separating the rows
+
+```{r}
+#| label: fig-inflation
+#| echo: false
+```
 
 ## Overall
 
-## Discussion 
+```{r}
+#| label: tbl-rateComparisons
+#| fig-alt: "Table showing average rates for each year since 2016"
+
+```
+
+Long Description:
+
+A black-and-white table titled “Overall Rate Comparisons Table” presents yearly values for unemployment, underemployment, inflation, and federal funds rates. A centered subtitle reads “Table 3: Rates of Economics Monthly for the Past 10 Years.” The five-column table has bold, multi-line headings, left-aligned years, and thin horizontal rules separating rows. It lists years 2016 through 2026, with each rate shown as a decimal to several places. 
+
+```{r}
+#| label: fig-rateComparisons
+#| fig-alt: Line graph comparing federal funds, inflation, underemployment, and unemployment rates from 2016 to 2026, with sharp underemployment and unemployment spikes in 2020.
+
+```
+
+Long Description:
+
+A line graph compares four economic indicators from 2016 through 2026, with years on the horizontal axis and rate percentages on the vertical axis. The chart is titled “Overall Rate Comparisons Graph,” with the subtitle “How Dual Mandate affects the Federal Funds Rate.” A legend below the graph identifies the series by color and marker: gold for federal funds rate, green for inflation, light blue for underemployment, and dark blue for unemployment.
+
+The light-blue underemployment line starts near 10%, declines to about 7% by 2019, spikes above 22% in 2020, then falls and levels near 7–8% from 2022 onward. The dark-blue unemployment line is around 5% before rising sharply to about 14% in 2020, then drops to roughly 4% and remains near that level. The green inflation line fluctuates around 2% through 2020, rises to about 6–7% in 2022, and gradually declines afterward. The gold federal funds rate rises from near 0% to about 2% by 2019, stays near 0% through 2022, then climbs to around 5% in 2023–2024 before easing to roughly 4% by 2026. The chart has a white background, gray gridlines, and colored dashed lines with distinct markers. 
+
+## Discussion
 
 ## Author Contribution
 
-
-
-
-
-{{< pagebreak >}} 
-## References
+{{< pagebreak >}} \## References
 
 Bureau of Labor Statistics Data. (n.d.). Data.Bls.Gov. Retrieved December 6, 2026, from https://data.bls.gov/timeseries/CUUR0000SA0L1E?output_view=pct_12mths
 
 Table A-15. alternative measures of labor underutilization. (n.d.). Www.Bls.Gov. Retrieved December 6, 2026, from https://www.bls.gov/webapps/legacy/cpsatab15.htm
 
-Table data - federal funds effective rate | FRED | St. Louis Fed. (2024). Stlouisfed.Org. https://fred.stlouisfed.org/data/FEDFUNDS
+Table data - federal funds effective rate \| FRED \| St. Louis Fed. (2024). Stlouisfed.Org. https://fred.stlouisfed.org/data/FEDFUNDS
 
 U.S. BUREAU OF LABOR STATISTICS. (2025). 12-Month percentage change, consumer price index, selected categories. U.S. Bureau of Labor Statistics. https://www.bls.gov/charts/consumer-price-index/consumer-price-index-by-category-line-chart.htm
 
 U.S. Bureau of Labor Statistics. (2025). Civilian unemployment rate. U.S. Bureau of Labor Statistics. Bls.Gov. https://www.bls.gov/charts/employment-situation/civilian-unemployment-rate.htm
 
-{{< pagebreak >}} 
-## GenAI usage 
+{{< pagebreak >}} \## GenAI usage
 
-{{< pagebreak >}} 
-## Code Appendix
+{{< pagebreak >}} \## Code Appendix
+
 ```{r}
 #| label: codeAppend
 #| ref-label: !expr knitr::all_labels()
