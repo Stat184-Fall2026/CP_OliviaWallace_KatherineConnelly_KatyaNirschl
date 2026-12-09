@@ -10,7 +10,12 @@ format: pdf
 editor: visual
 ech: false
 ---
-
+```{r}
+library(tidyverse)
+library(rvest)
+library(kableExtra)
+library(ggplot2)
+```
 ## Introduction
 
 ## Data Provinence
@@ -24,6 +29,12 @@ ech: false
 ```{r}
 #| label: tbl-unemployment
 #| echo: false
+
+unemployment_rate <- read.csv("unemployment.csv")
+
+kable(unemployment_rate) |>
+  kableExtra::kable_styling(bootstrap_options = "striped")
+
 ```
 
 Long description: A black-and-white table titled “Unemployment Rates Table” lists January unemployment rates from 2016 through 2026. Six columns show Month, Total, White, Black or African American, Asian, and Hispanic or Latino. Thin horizontal rules separate the rows; no vertical grid lines are visible. Rates are shown to one decimal place, with no units specified. The Black or African American rate is highest in each year shown.
@@ -32,6 +43,31 @@ Long description: A black-and-white table titled “Unemployment Rates Table” 
 #| label: fig-unemployment
 #| echo: false
 #| fig-alt: Scatter plot of monthly unemployment rates by race, 2016 to present, showing a sharp spike in 2020   followed by a decline and mostly lower rates thereafter.
+
+# Graph: unemployment rate by group over time
+
+unemployment_rate <- unemployment_rate |>
+  mutate(across(-Month, as.numeric)) |>
+  pivot_longer(cols = -Month,
+               names_to = "Race",
+               values_to = "Rate")
+
+unemployment_rate$Date <- as.Date(paste("01", unemployment_rate$Month), format = "%d %b %Y")
+
+ggplot(unemployment_rate, aes(x = Date, y = Rate, color = Race, shape = Race)) +
+  geom_point() +
+  scale_color_manual(values = c("Total" = "#efc86e",
+                                "White" = "#97c684",
+                                "Black or African American" = "#6f9969",
+                                "Asian" = "#454a74",
+                                "Hispanic or Latino" = "#aab5d5")) +
+  labs(title = "Unemployment Rate by Race, Jan 2016 to Present",
+       x = "Month",
+       y = "Unemployment Rate (%)") +
+  theme_bw() +
+theme(legend.position = "bottom",
+      text = element_text(family = "serif"),
+      plot.title = element_text(face = "bold"))
 ```
 
 Long description: A scatter plot shows monthly unemployment rates by race from January 2016 to the present. The horizontal axis is labeled “Month,” with years from 2016 through 2026; the vertical axis is labeled “Unemployment Rate (%)” and has gridlines at 5%, 10%, and 15%. Six marker styles distinguish the groups: Asian (navy circles), Black or African American (green triangles), Hispanic or Latino (light-blue squares), Total (gold plus signs), and White (green outlined squares with an X).
