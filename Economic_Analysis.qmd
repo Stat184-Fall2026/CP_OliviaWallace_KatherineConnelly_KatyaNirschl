@@ -129,6 +129,71 @@ Long description: A black-and-white table on a white background compares headlin
 ```{r}
 #| label: fig-inflation
 #| echo: false
+#| fig-cap: "Why Headline Inflation Is More Volatile Than Core Inflation"
+#| cap-location: top
+#| fig-subcap:
+#|   - "Volatility by measure"
+#|   - "Headline vs. core over time"
+#| fig-alt:
+#|   - "Bar chart of the standard deviation of four inflation measures, with energy the highest, then food, headline, and core the lowest."
+#|   - "Line chart of headline and core inflation from 2016 to 2026, with headline more unstable than core."
+#| layout: [[48, -4, 48]]
+#| fig-width: 6
+#| fig-height: 5
+
+measure_colors <- c(
+Headline = "#454a74",
+Core = "#6f9969",
+Food = "#aab5d5",
+Energy = "#efc86e"
+)
+
+## Sub-figure 1: volatility bar chart ----
+
+inflation_boxplot <- summary_inflation_by_measure |>
+  mutate(
+    Measure = factor(Measure, levels = c("Headline", "Food", "Energy", "Core"))
+  ) |>
+  ggplot(aes(x = Measure, y = SD, fill = Measure)) +
+  geom_col() +
+  scale_fill_manual(values = measure_colors) +
+  labs(
+    x = "Inflation Measure",
+    y = "Standard Deviation"
+  ) +
+  theme_bw() +
+  theme(
+    text = element_text(family = "serif"),
+    legend.position = "bottom"
+  )
+
+
+## Sub-figure 2: headline vs core line plot ----
+
+core_vs_headline_by_month <- read.csv("monthly_inflation.csv")
+
+inflation_line <- core_vs_headline_by_month |>
+  mutate(Date = as.Date(Date)) |> 
+  ggplot(aes(x = Date)) +
+  geom_line(aes(y = Headline, color = "Headline"), linewidth = .8) +
+  geom_line(aes(y = Core, color = "Core"), linewidth = .8, linetype = "dashed") +
+  scale_color_manual(values = measure_colors) +
+  scale_x_date(date_breaks = "2 years", date_labels = "%Y") +
+    labs(
+      x = "Year",
+      y = "Inflation Rate (%)",
+      color = "Measure"
+    ) +
+  theme_bw() +
+  theme(
+    text = element_text(family = "serif"),
+    legend.position = "bottom"
+  )
+
+## Combine plots
+
+inflation_boxplot
+inflation_line
 ```
 
 ## Overall
