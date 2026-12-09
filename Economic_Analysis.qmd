@@ -9,6 +9,8 @@ authors:
 format: pdf
 editor: visual
 echo: false
+warning: false
+message: false
 ---
 
 ```{r}
@@ -43,7 +45,7 @@ Long description: A black-and-white table titled “Unemployment Rates Table” 
 
 ```{r}
 #| label: fig-unemployment
-#| echo: false
+#| fig-pos: "H"
 #| fig-alt: Scatter plot of monthly unemployment rates by race, 2016 to present, showing a sharp spike in 2020   followed by a decline and mostly lower rates thereafter.
 
 # Read original monthly data
@@ -202,12 +204,13 @@ inflation_line
 #| label: tbl-rateComparisons
 #| fig-alt: "Table showing average rates for each year since 2016"
 
-average_data <- read.csv("average_data.csv")
+average_data <- read.csv("average_data.csv") 
 
 average_data |>
   kable(caption = "Rates of Economics Monthly for the Past 10 Years",
-        col.names = c("Year", "Unemployment Rate", "Underemployment Rate",
-                      "Inflation Rate", "Federal Funds Rate")) |>
+        col.names = c("Year", "Unemployment Rate", "Underemployment Rate","Inflation Rate", "Federal Funds Rate"),
+        digits = 2
+        ) |>
   kable_styling(
     "striped",
     position = "center",
