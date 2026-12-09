@@ -9,6 +9,8 @@ authors:
 format: pdf
 editor: visual
 echo: false
+warning: false
+message: false
 ---
 
 ```{r}
@@ -43,7 +45,7 @@ Long description: A black-and-white table titled “Unemployment Rates Table” 
 
 ```{r}
 #| label: fig-unemployment
-#| echo: false
+#| fig-pos: "H"
 #| fig-alt: Scatter plot of monthly unemployment rates by race, 2016 to present, showing a sharp spike in 2020   followed by a decline and mostly lower rates thereafter.
 
 # Read original monthly data
