@@ -43,6 +43,22 @@ Rates are mostly steady before 2020, with Black or African American rates genera
 ```{r}
 #| label: tbl-inflation-summary
 #| echo: false
+#| tbl-cap: "Standard Deviation of Inflation by Measure"
+
+library(kableExtra)
+library(ggplot2)
+
+summary_inflation_by_measure <- read.csv("inflation_by_category.csv")
+
+summary_inflation_by_measure |> 
+  kable(digits = 2) |>
+  kable_styling(
+    "striped",
+    position = "center",
+    row_label_position = "ccccccccccc",
+    html_font = "sans-serif"
+  )
+  
 ```
 
 Long description: A black-and-white table on a white background titled “Standard Deviation of Inflation Rates.” Beneath the title, the subtitle reads “Table 1: Volatility of Inflation Measures, 2016–2026.” The two-column table lists inflation measures and their standard deviations: Headline, 2.05; Food, 2.81; Energy, 12.78; and Core, 1.43. Thin horizontal lines separate the column headings and rows.
@@ -50,6 +66,19 @@ Long description: A black-and-white table on a white background titled “Standa
 ```{r}
 #| label: tbl-inflation
 #| echo: false
+#| tbl-cap: "Headline vs. Core Annual Inflation"
+
+summary_annual_inflation <- read.csv("annual_inflation.csv")
+
+summary_annual_inflation |> 
+  kable(digits = 2) |>
+  kable_styling(
+    "striped",
+    position = "center",
+    row_label_position = "ccccccccccc",
+    html_font = "sans-serif"
+  )
+
 ```
 
 Long description: A black-and-white table on a white background compares headline and core inflation rates by year. A large title reads “Headline vs. Core Inflation Rates,” with the subtitle “Table 2: Headline and Core Rates of Inflation for the Past 10 Years.” The centered table has three columns—Year, Headline (%), and Core (%)—with thin horizontal rules separating the rows
