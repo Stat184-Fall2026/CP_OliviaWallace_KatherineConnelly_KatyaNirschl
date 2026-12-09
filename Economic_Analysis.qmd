@@ -8,8 +8,9 @@ authors:
   - "Katherine Connelly"
 format: pdf
 editor: visual
-ech: false
+echo: false
 ---
+
 ```{r}
 library(tidyverse)
 library(rvest)
@@ -29,6 +30,7 @@ library(ggplot2)
 ```{r}
 #| label: tbl-unemployment
 #| echo: false
+#| tbl-cap: "Unemployment Rates by Race"
 
 unemployment_rate <- read.csv("UnemploymentSummary.csv", check.names = FALSE)
 
