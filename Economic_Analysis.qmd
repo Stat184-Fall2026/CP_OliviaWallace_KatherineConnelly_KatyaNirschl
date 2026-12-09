@@ -137,12 +137,13 @@ Long description: A black-and-white table on a white background compares headlin
 #| label: tbl-rateComparisons
 #| fig-alt: "Table showing average rates for each year since 2016"
 
-average_data <- read.csv("average_data.csv")
+average_data <- read.csv("average_data.csv") 
 
 average_data |>
   kable(caption = "Rates of Economics Monthly for the Past 10 Years",
-        col.names = c("Year", "Unemployment Rate", "Underemployment Rate",
-                      "Inflation Rate", "Federal Funds Rate")) |>
+        col.names = c("Year", "Unemployment Rate", "Underemployment Rate","Inflation Rate", "Federal Funds Rate"),
+        digits = 2
+        ) |>
   kable_styling(
     "striped",
     position = "center",
