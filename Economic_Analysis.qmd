@@ -24,6 +24,9 @@ library(ggplot2)
 ## Data Provinence
 
 ## FAIR and CARE
+It's important that the data we used satisfies the FAIR and CARE principles. For FAIR, our data was found from reliable sources, including the Bureau of Labor Statistics (BLS). Our data was accessible through the BLS website, where we were able to download and save the data as CSV files. The data was easy to interpret since they could be found as CSV files. We clean and organize the data by removing unnecessary dates and formatting the variables for analysis. We can be reused to create, compare, and study trends over time. 
+
+The CARE principles focus on making sure data is being used responsibly and ethically. The data can benefit and help peop;e understand unemployment trends across different demographic groups. The BLS is responsible for collecting and publishing the data, meaning it is accessible to anyone who wants to access and analyze it. As a group, we have the responsibility to accurately represent the data in our project. We cleaned and organized the data carefully to avoid misleading graphs or conclusions. When using our data, we considered how our findings could affect people and made sure our analysis does not create misleading conclusions. 
 
 ## Case Attributes
 
@@ -79,7 +82,7 @@ ggplot(testTable2, aes(x = Date, y = Rate, color = Race, shape = Race)) +
         plot.title = element_text(face = "bold"))
 ```
 
-Long description: A scatter plot shows monthly unemployment rates by race from January 2016 to the present. The horizontal axis is labeled “Month,” with years from 2016 through 2026; the vertical axis is labeled “Unemployment Rate (%)” and has gridlines at 5%, 10%, and 15%. Six marker styles distinguish the groups: Asian (navy circles), Black or African American (green triangles), Hispanic or Latino (light-blue squares), Total (gold plus signs), and White (green outlined squares with an X).
+Long description: A scatter plot shows monthly unemployment rates by race from January 2016 to the present. The horizontal axis is labeled “Month,” with years from 2016 through 2026; the vertical axis is labeled “Unemployment Rate (%)” and has grid lines at 5%, 10%, and 15%. Six marker styles distinguish the groups: Asian (navy circles), Black or African American (green triangles), Hispanic or Latino (light-blue squares), Total (gold plus signs), and White (green outlined squares with an X).
 
 Rates are mostly steady before 2020, with Black or African American rates generally highest and Asian rates among the lowest. Around 2020, all groups rise sharply; the plotted peaks range from about 13% to above 18%. Rates then decline through 2021 and remain mostly between about 2% and 6% afterward, with a modest rise for several groups around 2025–2026.
 
@@ -139,13 +142,12 @@ Long description: A black-and-white table on a white background compares headlin
 #| label: tbl-rateComparisons
 #| fig-alt: "Table showing average rates for each year since 2016"
 
-average_data <- read.csv("average_data.csv") 
+average_data <- read.csv("average_data.csv")
 
 average_data |>
   kable(caption = "Rates of Economics Monthly for the Past 10 Years",
-        col.names = c("Year", "Unemployment Rate", "Underemployment Rate","Inflation Rate", "Federal Funds Rate"),
-        digits = 2
-        ) |>
+        col.names = c("Year", "Unemployment Rate", "Underemployment Rate",
+                      "Inflation Rate", "Federal Funds Rate")) |>
   kable_styling(
     "striped",
     position = "center",
