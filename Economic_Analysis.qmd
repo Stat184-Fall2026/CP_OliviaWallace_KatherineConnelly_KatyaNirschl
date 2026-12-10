@@ -203,9 +203,12 @@ inflation_line
 
 ## Overall
 
+In this section we will look into how the overall unemployment rate and inflation rate as analyzed above along with the underemployment rate affect the federal funds rate. Generally, the federal funds rate will move as a result of the other rates moving, and we will use the following visualizations to analyze how quickly and how much it moves.
+
+
 ```{r}
 #| label: tbl-rateComparisons
-#| fig-alt: "Table showing average rates for each year since 2016"
+#| fig-pos: "H"
 
 average_data <- read.csv("average_data.csv")
 
@@ -221,13 +224,14 @@ average_data |>
   )
 ```
 
-Long Description:
-
 A black-and-white table titled “Overall Rate Comparisons Table” presents yearly values for unemployment, underemployment, inflation, and federal funds rates. A centered subtitle reads “Table 3: Rates of Economics Monthly for the Past 10 Years.” The five-column table has bold, multi-line headings, left-aligned years, and thin horizontal rules separating rows. It lists years 2016 through 2026, with each rate shown as a decimal to several places.
+
+@tbl-rateComparisons above shows the average rate for Unemployment, Underemployment, Inflation, and Federal Funds each year. These values are very similar for every year outside of 2020 and 2021. When the Covid pandemic struck in 2020, the U.S. economy fell into a recession causing unemployment and underemployment to skyrocket and inflation rates to fall, which can be visualized on @fig-rateComparisons. These changes forced the FOMC to drop the Federal Funds Rate to its lowest point over this 10-year period. The only other time in its history it has been this low was during the recession in 2008. While these averages can show overall trends they do not fully show what happens in the data because these rates change so often.
 
 ```{r}
 #| label: fig-rateComparisons
-#| fig-alt: Line graph comparing federal funds, inflation, underemployment, and unemployment rates from 2016 to 2026, with sharp underemployment and unemployment spikes in 2020.
+#| fig-alt: "Line graph comparing federal funds, inflation, underemployment, and unemployment rates from 2016 to 2026, with sharp underemployment and unemployment spikes in 2020."
+#| fig-pos: "H"
 
 line_data <- read.csv("line_data.csv")
 
@@ -272,17 +276,25 @@ ggplot() +
 
 ```
 
-Long Description:
-
 A line graph compares four economic indicators from 2016 through 2026, with years on the horizontal axis and rate percentages on the vertical axis. The chart is titled “Overall Rate Comparisons Graph,” with the subtitle “How Dual Mandate affects the Federal Funds Rate.” A legend below the graph identifies the series by color and marker: gold for federal funds rate, green for inflation, light blue for underemployment, and dark blue for unemployment.
 
 The light-blue underemployment line starts near 10%, declines to about 7% by 2019, spikes above 22% in 2020, then falls and levels near 7–8% from 2022 onward. The dark-blue unemployment line is around 5% before rising sharply to about 14% in 2020, then drops to roughly 4% and remains near that level. The green inflation line fluctuates around 2% through 2020, rises to about 6–7% in 2022, and gradually declines afterward. The gold federal funds rate rises from near 0% to about 2% by 2019, stays near 0% through 2022, then climbs to around 5% in 2023–2024 before easing to roughly 4% by 2026. The chart has a white background, gray gridlines, and colored dashed lines with distinct markers.
+
+The lines shown in @fig-rateComparisons, above show the movement of the rates throughout the past 10 years. The lines were made using the monthly rates showing how the yearly averages, the points on the graph, do not always show what happened over the full year. Generally, the Federal Funds Rate and the Unemployment//Underemployment Rate have an inverse relationship, with the Federal Funds Rate having to respond to the unemployment rate. The graph shows this especially in 2020, when the Unemployment and Underemployment Rates jump, the Federal Funds Rate drops and in this scenario to almost zero. Conversely, the Inflation Rate has a direct relationship with the Federal Funds Rate, meaning they both increase or decrease at the same time. 
+
+With this information, we wanted to look into whether Unemployment//Underemployment or Inflation has a greater cause to the movement of the Federal Funds Rate. Using the graph, over the past 10 years, it seems the Federal Funds Rate reacts faster to the Unemployment and Underemployment Rates. This can be visualized in @fig-rateComparisons in 2021 and 2022, the Federal Funds Rate does not go back up until the Unemployment and Underemployment Rates have dropped back down to near their normal in 2022. At the same time, the Inflation Rate began increasing in 2021 but the Federal Funds Rate was unable to move yet because of the Unemployment//Underamployment Rates. 
+
+To get further insight on what has a bigger impact on the Federal Funds Rate, we believe it is important to look further back because the early 2020’s are outliers from all the data that has been recorded regarding these rates. Over this 10-year period, approximately 30% of the data is abnormal, while all these rates have been around for over 70 years. Using the entire data or a random sample of years may better show the true trends of these economic rates.
 
 ## Discussion
 
 ## Author Contribution
 
-{{< pagebreak >}} \## References
+contributions 
+
+
+{{< pagebreak >}} 
+## References
 
 Bureau of Labor Statistics Data. (n.d.). Data.Bls.Gov. Retrieved December 6, 2026, from https://data.bls.gov/timeseries/CUUR0000SA0L1E?output_view=pct_12mths
 
@@ -294,9 +306,14 @@ U.S. BUREAU OF LABOR STATISTICS. (2025). 12-Month percentage change, consumer pr
 
 U.S. Bureau of Labor Statistics. (2025). Civilian unemployment rate. U.S. Bureau of Labor Statistics. Bls.Gov. https://www.bls.gov/charts/employment-situation/civilian-unemployment-rate.htm
 
-{{< pagebreak >}} \## GenAI usage
+{{< pagebreak >}} 
+## GenAI usage
 
-{{< pagebreak >}} \## Code Appendix
+GenAI
+
+{{< pagebreak >}} 
+
+## Code Appendix
 
 ```{r}
 #| label: codeAppend
