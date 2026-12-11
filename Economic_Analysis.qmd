@@ -7,10 +7,10 @@ authors:
   - "Katya Nirschl"
   - "Katherine Connelly"
 format: pdf
-editor: visual
-echo: false
-warning: false
-message: false
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
 
 ```{r}
@@ -224,6 +224,12 @@ inflation_boxplot
 inflation_line
 ```
 
+@fig-inflation The chart on the left shows how differently the four inflation measures behave. Energy stands out immediately, with the highest standard deviation of 12.78, far above food at 2.81, headline inflation at 2.05, and core inflation at 1.43. This helps us visualize the volatility of energy mentioned in @tbl-inflation-summary, and how it is the most unpredictable measure of inflation. Food is somewhat more variable than overall headline inflation, while core is the most stable measure with the lowest variability. In other words, the prices of food and especially energy can swing considerably, while the prices captured without them (the core inflation) tend to move more gradually. 
+
+The right chart shows what that volatility actually looked like over time. From 2016 through 2020, headline and core inflation moved around the two percent range, with headline inflation showing slightly larger swings up and down. Then, around 2021 ans 2022, both measures suddenly accelerated. COVID-19 disrupted supply chains and reduced the supply of goods, while energy demand and production shifted sharply, pushing food and energy prices up especially quickly.  Headline inflation climbed to almost 9 percent, and core reached roughly 6.5 percent. The trend here is that this surge was not just an increase in a few prices. It existed across many categories of items, including but not limited to food and energy. Core inflation rose substantially, which reinforces the idea that broader price pressures were present. After the peak, both measures gradually declined to the 2.5 to 3 percent range, but headline inflation continued to jump around more than core. 
+
+Together, the two charts explain why headline inflation tells a more dramatic story than core inflation. The left chart shows why headline inflation is more volatile: energy and, to a lesser extent, food experience much larger price swings than the other prices captured by core inflation. The right chart then shows when those differences mattered most, particularly during the sharp inflation surge of 2021–2022. As inflation has since fallen, the Federal Reserve has had less reason to keep raising the federal funds rate to fight rapidly accelerating prices. If headline and core inflation continue to remain near their current levels, this could create room for the federal funds rate to gradually decline or remain stable. However, because headline inflation is still somewhat above the levels seen before 2021 and continues to show short-term volatility, the Federal Reserve may remain cautious about lowering rates too quickly.
+
 ## Overall
 
 In this section we will look into how the overall unemployment rate and inflation rate as analyzed above along with the underemployment rate affect the federal funds rate. Generally, the federal funds rate will move as a result of the other rates moving, and we will use the following visualizations to analyze how quickly and how much it moves.
@@ -321,7 +327,8 @@ To get further insight on what has a bigger impact on the Federal Funds Rate, we
 
 contributions
 
-{{< pagebreak >}} \## References
+{{< pagebreak >}} 
+## References
 
 Bureau of Labor Statistics Data. (n.d.). Data.Bls.Gov. Retrieved December 6, 2026, from https://data.bls.gov/timeseries/CUUR0000SA0L1E?output_view=pct_12mths
 
@@ -333,20 +340,18 @@ U.S. BUREAU OF LABOR STATISTICS. (2025). 12-Month percentage change, consumer pr
 
 U.S. Bureau of Labor Statistics. (2025). Civilian unemployment rate. U.S. Bureau of Labor Statistics. Bls.Gov. https://www.bls.gov/charts/employment-situation/civilian-unemployment-rate.htm
 
-{{< pagebreak >}} \## GenAI usage
+{{< pagebreak >}} 
 
 ## GenAI Usage
-
-
-
-{{< pagebreak >}}
-
-## Code Appendix
 
 We used the ASU Image Accessibility AI Tool on 12/10/26, which uses
 OpenAI’s GPT-4o model. I provided a JPEG version of figure 4 from section
 4.4.
 
+
+{{< pagebreak >}}
+
+## Code Appendix
 
 ```{r}
 #| label: codeAppend
