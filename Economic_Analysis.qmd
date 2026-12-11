@@ -19,14 +19,16 @@ library(rvest)
 library(kableExtra)
 library(ggplot2)
 ```
+
 ## Introduction
 
 ## Data Provinence
 
 ## FAIR and CARE
-It's important that the data we used satisfies the FAIR and CARE principles. For FAIR, our data was found from reliable sources, including the Bureau of Labor Statistics (BLS). Our data was accessible through the BLS website, where we were able to download and save the data as CSV files. The data was easy to interpret since they could be found as CSV files. We clean and organize the data by removing unnecessary dates and formatting the variables for analysis. We can be reused to create, compare, and study trends over time. 
 
-The CARE principles focus on making sure data is being used responsibly and ethically. The data can benefit and help peop;e understand unemployment trends across different demographic groups. The BLS is responsible for collecting and publishing the data, meaning it is accessible to anyone who wants to access and analyze it. As a group, we have the responsibility to accurately represent the data in our project. We cleaned and organized the data carefully to avoid misleading graphs or conclusions. When using our data, we considered how our findings could affect people and made sure our analysis does not create misleading conclusions. 
+It's important that the data we used satisfies the FAIR and CARE principles. For FAIR, our data was found from reliable sources, including the Bureau of Labor Statistics (BLS). Our data was accessible through the BLS website, where we were able to download and save the data as CSV files. The data was easy to interpret since they could be found as CSV files. We clean and organize the data by removing unnecessary dates and formatting the variables for analysis. We can be reused to create, compare, and study trends over time.
+
+The CARE principles focus on making sure data is being used responsibly and ethically. The data can benefit and help peop;e understand unemployment trends across different demographic groups. The BLS is responsible for collecting and publishing the data, meaning it is accessible to anyone who wants to access and analyze it. As a group, we have the responsibility to accurately represent the data in our project. We cleaned and organized the data carefully to avoid misleading graphs or conclusions. When using our data, we considered how our findings could affect people and made sure our analysis does not create misleading conclusions.
 
 ## Case Attributes
 
@@ -37,9 +39,13 @@ The CARE principles focus on making sure data is being used responsibly and ethi
 #| echo: false
 #| tbl-cap: "Unemployment Rates by Race"
 
+## Coded by Katherine Connelly
+## Reviewed by Olivia Wallace
+
 unemployment_rate <- read.csv("UnemploymentSummary.csv", check.names = FALSE)
 
-kable(unemployment_rate) |>
+unemployment_rate |> 
+  kable(digits = 2) |> 
   kableExtra::kable_styling(bootstrap_options = "striped")
 
 ```
@@ -50,6 +56,9 @@ Long description: A black-and-white table titled “Unemployment Rates Table” 
 #| label: fig-unemployment
 #| fig-pos: "H"
 #| fig-alt: Scatter plot of monthly unemployment rates by race, 2016 to present, showing a sharp spike in 2020   followed by a decline and mostly lower rates thereafter.
+
+## Coded by Katherine Connelly
+## Reviewed by Katya Nirschl
 
 # Read original monthly data
 testTable2 <- read.csv("Unemployment.csv", check.names = FALSE)
@@ -93,8 +102,8 @@ Rates are mostly steady before 2020, with Black or African American rates genera
 #| echo: false
 #| tbl-cap: "Standard Deviation of Inflation by Measure"
 
-library(kableExtra)
-library(ggplot2)
+## Coded by Katya Nirschl
+## Reviewed by Katherine Connelly
 
 summary_inflation_by_measure <- read.csv("inflation_by_category.csv")
 
@@ -109,27 +118,38 @@ summary_inflation_by_measure |>
   
 ```
 
-Long description: A black-and-white table on a white background titled “Standard Deviation of Inflation Rates.” Beneath the title, the subtitle reads “Table 1: Volatility of Inflation Measures, 2016–2026.” The two-column table lists inflation measures and their standard deviations: Headline, 2.05; Food, 2.81; Energy, 12.78; and Core, 1.43. Thin horizontal lines separate the column headings and rows.
+@tbl-inflation-summary is a centered, two-column table titled “Standard Deviation of Inflation by Measure.” Thin horizontal rules appear above the headers, below them, and beneath the final row. The columns are “Measure” and “SD.” The rows list Headline — 2.05, Food — 2.81, Energy — 12.78, and Core — 1.43.
+
+This summary table presents the standard deviation of inflation from 2025 to 2026 by 4 measures: headline, food, energy, and core. The headline inflation rate is the rate used most commonly. It tracks the total change in prices across an entire consumer basket, including items like food and energy, so it captures what households pay for day to day. Its standard deviation is 2.05, which we will use to compare to the other measures. 
+
+We can also track food and energy individually. Food is slightly highly than the overall inflation, sitting at 2.81, meaning its values have varied slightly more over the years. Energy is the odd one out of these measures with a standard deviation of 12.78, making it extremely volatile. Because of how much gas prices have changed over the past 10 years, with extremely high and low values, it has the largest deviation by far. Consumers should be able to recognize why the prices of these two categories vary greatly. Did your eggs get more expensive at the grocery store, or did your avocados go back to their normal prices? As for energy, U.S. gas prices climbed after COVID-19 lockdowns while oil supply lagged, then spiked to a record high in June 2022 after Russia invaded Ukraine. They surged again in 2026 after the Iran war choked shipping. Between all of these skyrocketing prices, they would drop back to normal again. 
+
+The last row measures core inflation, which is just the headline inflation without including the values of prices for food and energy. Economists prefer using core inflation because its data more clearly presents underlying price trends, without the volatility of the previous two measures. Its standard deviation is 1.43, which is certainly lower than headline inflation. 
 
 ```{r}
 #| label: tbl-inflation
 #| echo: false
-#| tbl-cap: "Headline vs. Core Annual Inflation"
+#| tbl-cap: "Average Headline vs. Core Annual Inflation by Year"
+
+## Coded by Katya Nirschl
+## Reviewed by Katherine Connelly
 
 summary_annual_inflation <- read.csv("annual_inflation.csv")
 
 summary_annual_inflation |> 
-  kable(digits = 2) |>
+  kable(digits = 2, linesep = "") |>
   kable_styling(
-    "striped",
     position = "center",
-    row_label_position = "ccccccccccc",
     html_font = "sans-serif"
   )
 
 ```
 
-Long description: A black-and-white table on a white background compares headline and core inflation rates by year. A large title reads “Headline vs. Core Inflation Rates,” with the subtitle “Table 2: Headline and Core Rates of Inflation for the Past 10 Years.” The centered table has three columns—Year, Headline (%), and Core (%)—with thin horizontal rules separating the rows
+@tbl-inflation is a three-column table that compares headline and core annual inflation by year. The black title reads “Average Headline vs. Core Annual Inflation by Year.” Thin horizontal rules appear above and below the column headings and beneath the final row. The columns are Year, Headline, and Core; the rows list years 2016–2026. 
+
+Overall, the tables show that inflation in the United States moved through a clear cycle between 2016 and 2026. Both measures stayed near 2 percent in the late 2010s, rose sharply in 2021 and peaked in 2022, then eased in the years that followed. Headline inflation moved much more than core inflation. It rose from 1.22 percent in 2020 to 8.00 percent in 2022, while core peaked at 6.11 percent, which fits the idea that volatile food and energy prices push headline inflation up and down more than core. Inflation peaked in 2022 because pandemic-era supply chain disruptions and strong consumer demand were already pushing prices up, and Russia's invasion of Ukraine that February sent energy and food prices sharply higher. By 2026, headline inflation was 3.30 percent and core was 2.60 percent. That is below the 2022 peak but still above where headline stood before 2021. 
+
+These patterns suggest that the price increases of the early 2020s were broad, since core inflation rose too, but that food and energy made the swings larger, as shown by the volatility in @tbl-inflation-summary. These figures are yearly averages, so they smooth over what happened from month to month and do not show the full story. A year with a moderate average could still include a sharp spike or drop, and the timing of changes, such as which month inflation peaked within 2022, cannot be seen in these tables.
 
 ```{r}
 #| label: fig-inflation
@@ -145,6 +165,9 @@ Long description: A black-and-white table on a white background compares headlin
 #| layout: [[48, -4, 48]]
 #| fig-width: 6
 #| fig-height: 5
+
+## Coded by Katya Nirschl
+## Reviewed by Olivia Wallace
 
 measure_colors <- c(
 Headline = "#454a74",
@@ -205,15 +228,18 @@ inflation_line
 
 In this section we will look into how the overall unemployment rate and inflation rate as analyzed above along with the underemployment rate affect the federal funds rate. Generally, the federal funds rate will move as a result of the other rates moving, and we will use the following visualizations to analyze how quickly and how much it moves.
 
-
 ```{r}
 #| label: tbl-rateComparisons
 #| fig-pos: "H"
 
+## Coded by Olivia Wallace
+## Reviewed by Katya Nirschl
+
 average_data <- read.csv("average_data.csv")
 
 average_data |>
-  kable(caption = "Rates of Economics Monthly for the Past 10 Years",
+  kable(digits = 2,
+        caption = "Rates of Economics Monthly for the Past 10 Years",
         col.names = c("Year", "Unemployment Rate", "Underemployment Rate",
                       "Inflation Rate", "Federal Funds Rate")) |>
   kable_styling(
@@ -232,6 +258,9 @@ A black-and-white table titled “Overall Rate Comparisons Table” presents yea
 #| label: fig-rateComparisons
 #| fig-alt: "Line graph comparing federal funds, inflation, underemployment, and unemployment rates from 2016 to 2026, with sharp underemployment and unemployment spikes in 2020."
 #| fig-pos: "H"
+
+## Coded by Olivia Wallace
+## Reviewed by Katherine Connelly
 
 line_data <- read.csv("line_data.csv")
 
@@ -280,9 +309,9 @@ A line graph compares four economic indicators from 2016 through 2026, with year
 
 The light-blue underemployment line starts near 10%, declines to about 7% by 2019, spikes above 22% in 2020, then falls and levels near 7–8% from 2022 onward. The dark-blue unemployment line is around 5% before rising sharply to about 14% in 2020, then drops to roughly 4% and remains near that level. The green inflation line fluctuates around 2% through 2020, rises to about 6–7% in 2022, and gradually declines afterward. The gold federal funds rate rises from near 0% to about 2% by 2019, stays near 0% through 2022, then climbs to around 5% in 2023–2024 before easing to roughly 4% by 2026. The chart has a white background, gray gridlines, and colored dashed lines with distinct markers.
 
-The lines shown in @fig-rateComparisons, above show the movement of the rates throughout the past 10 years. The lines were made using the monthly rates showing how the yearly averages, the points on the graph, do not always show what happened over the full year. Generally, the Federal Funds Rate and the Unemployment//Underemployment Rate have an inverse relationship, with the Federal Funds Rate having to respond to the unemployment rate. The graph shows this especially in 2020, when the Unemployment and Underemployment Rates jump, the Federal Funds Rate drops and in this scenario to almost zero. Conversely, the Inflation Rate has a direct relationship with the Federal Funds Rate, meaning they both increase or decrease at the same time. 
+The lines shown in @fig-rateComparisons, above show the movement of four rates throughout the past 10 years: employment, underemployment, inflation, and the federal funds rate. The lines were made using the monthly data, while the points use yearly data. This represents how the yearly averages do not get the full picture of the economy, as a lot can change in one month. Generally, the Federal Funds Rate and the Unemployment//Underemployment Rate have an inverse relationship: as unemployment increases, the FOMC lowers the federal funds rate, and vice versa. The federal funds rate responds to the unemployment rate. The graph shows this especially in 2020, when the Unemployment and Underemployment Rates skyrocket due to the Covid-19 pandemic, so the Federal Funds Rate drops to almost zero. Conversely, the Inflation Rate has a direct relationship with the Federal Funds Rate, meaning they both increase or decrease at the same time.
 
-With this information, we wanted to look into whether Unemployment//Underemployment or Inflation has a greater cause to the movement of the Federal Funds Rate. Using the graph, over the past 10 years, it seems the Federal Funds Rate reacts faster to the Unemployment and Underemployment Rates. This can be visualized in @fig-rateComparisons in 2021 and 2022, the Federal Funds Rate does not go back up until the Unemployment and Underemployment Rates have dropped back down to near their normal in 2022. At the same time, the Inflation Rate began increasing in 2021 but the Federal Funds Rate was unable to move yet because of the Unemployment//Underamployment Rates. 
+With this information, we aimed to look into whether Unemployment//Underemployment or Inflation has a greater correlation to the movement of the Federal Funds Rate. Using the graph, over the past 10 years, it seems the Federal Funds Rate reacts faster to the Unemployment and Underemployment Rates. This can be visualized in @fig-rateComparisons in 2021 and 2022, the Federal Funds Rate does not go back up until the Unemployment and Underemployment Rates have dropped back down to near their normal in 2022. At the same time, the Inflation Rate began increasing in 2021 but the Federal Funds Rate was unable to move yet because of the Unemployment//Underamployment Rates.
 
 To get further insight on what has a bigger impact on the Federal Funds Rate, we believe it is important to look further back because the early 2020’s are outliers from all the data that has been recorded regarding these rates. Over this 10-year period, approximately 30% of the data is abnormal, while all these rates have been around for over 70 years. Using the entire data or a random sample of years may better show the true trends of these economic rates.
 
@@ -290,11 +319,9 @@ To get further insight on what has a bigger impact on the Federal Funds Rate, we
 
 ## Author Contribution
 
-contributions 
+contributions
 
-
-{{< pagebreak >}} 
-## References
+{{< pagebreak >}} \## References
 
 Bureau of Labor Statistics Data. (n.d.). Data.Bls.Gov. Retrieved December 6, 2026, from https://data.bls.gov/timeseries/CUUR0000SA0L1E?output_view=pct_12mths
 
@@ -306,14 +333,20 @@ U.S. BUREAU OF LABOR STATISTICS. (2025). 12-Month percentage change, consumer pr
 
 U.S. Bureau of Labor Statistics. (2025). Civilian unemployment rate. U.S. Bureau of Labor Statistics. Bls.Gov. https://www.bls.gov/charts/employment-situation/civilian-unemployment-rate.htm
 
-{{< pagebreak >}} 
-## GenAI usage
+{{< pagebreak >}} \## GenAI usage
 
-GenAI
+## GenAI Usage
 
-{{< pagebreak >}} 
+
+
+{{< pagebreak >}}
 
 ## Code Appendix
+
+We used the ASU Image Accessibility AI Tool on 12/10/26, which uses
+OpenAI’s GPT-4o model. I provided a JPEG version of figure 4 from section
+4.4.
+
 
 ```{r}
 #| label: codeAppend
