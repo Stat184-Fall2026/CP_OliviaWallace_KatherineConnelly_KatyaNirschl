@@ -14,6 +14,7 @@ execute:
 ---
 
 ```{r}
+# Load Packages
 library(tidyverse)
 library(rvest)
 library(kableExtra)
@@ -38,6 +39,7 @@ The CARE principles focus on making sure data is being used responsibly and ethi
 #| label: tbl-unemployment
 #| echo: false
 #| tbl-cap: "Unemployment Rates by Race"
+# Table for Unemployment Rates
 
 ## Coded by Katherine Connelly
 ## Reviewed by Olivia Wallace
@@ -56,6 +58,7 @@ Long description: A black-and-white table titled “Unemployment Rates Table” 
 #| label: fig-unemployment
 #| fig-pos: "H"
 #| fig-alt: Scatter plot of monthly unemployment rates by race, 2016 to present, showing a sharp spike in 2020   followed by a decline and mostly lower rates thereafter.
+# Graph for Unemployment Rates
 
 ## Coded by Katherine Connelly
 ## Reviewed by Katya Nirschl
@@ -88,7 +91,8 @@ ggplot(testTable2, aes(x = Date, y = Rate, color = Race, shape = Race)) +
   theme_bw() +
   theme(legend.position = "bottom",
         text = element_text(family = "serif"),
-        plot.title = element_text(face = "bold"))
+        plot.title = element_text(face = "bold"),
+        legend.text = element_text(size = 8))
 ```
 
 Long description: A scatter plot shows monthly unemployment rates by race from January 2016 to the present. The horizontal axis is labeled “Month,” with years from 2016 through 2026; the vertical axis is labeled “Unemployment Rate (%)” and has grid lines at 5%, 10%, and 15%. Six marker styles distinguish the groups: Asian (navy circles), Black or African American (green triangles), Hispanic or Latino (light-blue squares), Total (gold plus signs), and White (green outlined squares with an X).
@@ -101,6 +105,7 @@ Rates are mostly steady before 2020, with Black or African American rates genera
 #| label: tbl-inflation-summary
 #| echo: false
 #| tbl-cap: "Standard Deviation of Inflation by Measure"
+# Table for Inflation Standard Deviation
 
 ## Coded by Katya Nirschl
 ## Reviewed by Katherine Connelly
@@ -120,16 +125,18 @@ summary_inflation_by_measure |>
 
 @tbl-inflation-summary is a centered, two-column table titled “Standard Deviation of Inflation by Measure.” Thin horizontal rules appear above the headers, below them, and beneath the final row. The columns are “Measure” and “SD.” The rows list Headline — 2.05, Food — 2.81, Energy — 12.78, and Core — 1.43.
 
-This summary table presents the standard deviation of inflation from 2025 to 2026 by 4 measures: headline, food, energy, and core. The headline inflation rate is the rate used most commonly. It tracks the total change in prices across an entire consumer basket, including items like food and energy, so it captures what households pay for day to day. Its standard deviation is 2.05, which we will use to compare to the other measures. 
+This summary table presents the standard deviation of inflation from 2025 to 2026 by 4 measures: headline, food, energy, and core. The headline inflation rate is the rate used most commonly. It tracks the total change in prices across an entire consumer basket, including items like food and energy, so it captures what households pay for day to day. Its standard deviation is 2.05, which we will use to compare to the other measures.
 
-We can also track food and energy individually. Food is slightly highly than the overall inflation, sitting at 2.81, meaning its values have varied slightly more over the years. Energy is the odd one out of these measures with a standard deviation of 12.78, making it extremely volatile. Because of how much gas prices have changed over the past 10 years, with extremely high and low values, it has the largest deviation by far. Consumers should be able to recognize why the prices of these two categories vary greatly. Did your eggs get more expensive at the grocery store, or did your avocados go back to their normal prices? As for energy, U.S. gas prices climbed after COVID-19 lockdowns while oil supply lagged, then spiked to a record high in June 2022 after Russia invaded Ukraine. They surged again in 2026 after the Iran war choked shipping. Between all of these skyrocketing prices, they would drop back to normal again. 
+We can also track food and energy individually. Food is slightly highly than the overall inflation, sitting at 2.81, meaning its values have varied slightly more over the years. Energy is the odd one out of these measures with a standard deviation of 12.78, making it extremely volatile. Because of how much gas prices have changed over the past 10 years, with extremely high and low values, it has the largest deviation by far. Consumers should be able to recognize why the prices of these two categories vary greatly. Did your eggs get more expensive at the grocery store, or did your avocados go back to their normal prices? As for energy, U.S. gas prices climbed after COVID-19 lockdowns while oil supply lagged, then spiked to a record high in June 2022 after Russia invaded Ukraine. They surged again in 2026 after the Iran war choked shipping. Between all of these skyrocketing prices, they would drop back to normal again.
 
-The last row measures core inflation, which is just the headline inflation without including the values of prices for food and energy. Economists prefer using core inflation because its data more clearly presents underlying price trends, without the volatility of the previous two measures. Its standard deviation is 1.43, which is certainly lower than headline inflation. 
+The last row measures core inflation, which is just the headline inflation without including the values of prices for food and energy. Economists prefer using core inflation because its data more clearly presents underlying price trends, without the volatility of the previous two measures. Its standard deviation is 1.43, which is certainly lower than headline inflation.
 
 ```{r}
 #| label: tbl-inflation
 #| echo: false
 #| tbl-cap: "Average Headline vs. Core Annual Inflation by Year"
+
+# Table for Inflation Rate
 
 ## Coded by Katya Nirschl
 ## Reviewed by Katherine Connelly
@@ -145,9 +152,9 @@ summary_annual_inflation |>
 
 ```
 
-@tbl-inflation is a three-column table that compares headline and core annual inflation by year. The black title reads “Average Headline vs. Core Annual Inflation by Year.” Thin horizontal rules appear above and below the column headings and beneath the final row. The columns are Year, Headline, and Core; the rows list years 2016–2026. 
+@tbl-inflation is a three-column table that compares headline and core annual inflation by year. The black title reads “Average Headline vs. Core Annual Inflation by Year.” Thin horizontal rules appear above and below the column headings and beneath the final row. The columns are Year, Headline, and Core; the rows list years 2016–2026.
 
-Overall, the tables show that inflation in the United States moved through a clear cycle between 2016 and 2026. Both measures stayed near 2 percent in the late 2010s, rose sharply in 2021 and peaked in 2022, then eased in the years that followed. Headline inflation moved much more than core inflation. It rose from 1.22 percent in 2020 to 8.00 percent in 2022, while core peaked at 6.11 percent, which fits the idea that volatile food and energy prices push headline inflation up and down more than core. Inflation peaked in 2022 because pandemic-era supply chain disruptions and strong consumer demand were already pushing prices up, and Russia's invasion of Ukraine that February sent energy and food prices sharply higher. By 2026, headline inflation was 3.30 percent and core was 2.60 percent. That is below the 2022 peak but still above where headline stood before 2021. 
+Overall, the tables show that inflation in the United States moved through a clear cycle between 2016 and 2026. Both measures stayed near 2 percent in the late 2010s, rose sharply in 2021 and peaked in 2022, then eased in the years that followed. Headline inflation moved much more than core inflation. It rose from 1.22 percent in 2020 to 8.00 percent in 2022, while core peaked at 6.11 percent, which fits the idea that volatile food and energy prices push headline inflation up and down more than core. Inflation peaked in 2022 because pandemic-era supply chain disruptions and strong consumer demand were already pushing prices up, and Russia's invasion of Ukraine that February sent energy and food prices sharply higher. By 2026, headline inflation was 3.30 percent and core was 2.60 percent. That is below the 2022 peak but still above where headline stood before 2021.
 
 These patterns suggest that the price increases of the early 2020s were broad, since core inflation rose too, but that food and energy made the swings larger, as shown by the volatility in @tbl-inflation-summary. These figures are yearly averages, so they smooth over what happened from month to month and do not show the full story. A year with a moderate average could still include a sharp spike or drop, and the timing of changes, such as which month inflation peaked within 2022, cannot be seen in these tables.
 
@@ -165,6 +172,8 @@ These patterns suggest that the price increases of the early 2020s were broad, s
 #| layout: [[48, -4, 48]]
 #| fig-width: 6
 #| fig-height: 5
+
+# Graphs for Inflation Standard Deviation and Inflation Rate
 
 ## Coded by Katya Nirschl
 ## Reviewed by Olivia Wallace
@@ -238,6 +247,8 @@ In this section we will look into how the overall unemployment rate and inflatio
 #| label: tbl-rateComparisons
 #| fig-pos: "H"
 
+# Table for all Rate Comparisons
+
 ## Coded by Olivia Wallace
 ## Reviewed by Katya Nirschl
 
@@ -264,6 +275,8 @@ A black-and-white table titled “Overall Rate Comparisons Table” presents yea
 #| label: fig-rateComparisons
 #| fig-alt: "Line graph comparing federal funds, inflation, underemployment, and unemployment rates from 2016 to 2026, with sharp underemployment and unemployment spikes in 2020."
 #| fig-pos: "H"
+
+# Graph for all Rate Comparisons
 
 ## Coded by Olivia Wallace
 ## Reviewed by Katherine Connelly
@@ -348,6 +361,9 @@ We used the ASU Image Accessibility AI Tool on 12/10/26, which uses
 OpenAI’s GPT-4o model. I provided a JPEG version of figure 4 from section
 4.4.
 
+{{< pagebreak >}}
+
+## Code Appendix
 
 {{< pagebreak >}}
 
