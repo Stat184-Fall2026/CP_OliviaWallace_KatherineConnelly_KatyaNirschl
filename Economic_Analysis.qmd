@@ -33,6 +33,8 @@ The CARE principles focus on making sure data is being used responsibly and ethi
 
 ## Case Attributes
 
+Katya contributed to the project by writing the introduction and completing the data provenance and case attributes sections. She also completed the inflation section by creating two data tables and two  graphs, along with writing the explanations and descriptions for the visualizations. Katherine completed the FAIR and CARE section, author contributions, and created the data table and graph for the unemployment section, including the written explanations and descriptions beneath the visualizations. Olivia wrote the case attributions and completed the overall section, including creating the data table and graph and writing the explanations and descriptions. All group members contributed to their assigned sections and worked together to complete the overall project.
+
 ## Unemployment
 
 ```{r}
