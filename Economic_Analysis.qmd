@@ -88,7 +88,8 @@ ggplot(testTable2, aes(x = Date, y = Rate, color = Race, shape = Race)) +
   theme_bw() +
   theme(legend.position = "bottom",
         text = element_text(family = "serif"),
-        plot.title = element_text(face = "bold"))
+        plot.title = element_text(face = "bold"),
+        legend.text = element_text(size = 8))
 ```
 
 Long description: A scatter plot shows monthly unemployment rates by race from January 2016 to the present. The horizontal axis is labeled “Month,” with years from 2016 through 2026; the vertical axis is labeled “Unemployment Rate (%)” and has grid lines at 5%, 10%, and 15%. Six marker styles distinguish the groups: Asian (navy circles), Black or African American (green triangles), Hispanic or Latino (light-blue squares), Total (gold plus signs), and White (green outlined squares with an X).
