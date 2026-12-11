@@ -33,6 +33,8 @@ The CARE principles focus on making sure data is being used responsibly and ethi
 
 ## Case Attributes
 
+The main case attributes we looked into are unemployment, inflation, underemployment, and the federal funds rate. All of the values are rates. Within unemployment we looked into the overall rate, the unemployment rate for white people, black or African American people, Asian people, and Hispanic or Latino people within the United States. We also looked deeper into inflation in which case attributes of headline inflation, food inflation, energy inflation, and core inflation were used as case attributes. 
+
 ## Unemployment
 
 ```{r}
@@ -274,7 +276,7 @@ average_data |>
   )
 ```
 
-A black-and-white table titled “Overall Rate Comparisons Table” presents yearly values for unemployment, underemployment, inflation, and federal funds rates. A centered subtitle reads “Table 3: Rates of Economics Monthly for the Past 10 Years.” The five-column table has bold, multi-line headings, left-aligned years, and thin horizontal rules separating rows. It lists years 2016 through 2026, with each rate shown as a decimal to several places.
+
 
 @tbl-rateComparisons above shows the average rate for Unemployment, Underemployment, Inflation, and Federal Funds each year. These values are very similar for every year outside of 2020 and 2021. When the Covid pandemic struck in 2020, the U.S. economy fell into a recession causing unemployment and underemployment to skyrocket and inflation rates to fall, which can be visualized on @fig-rateComparisons. These changes forced the FOMC to drop the Federal Funds Rate to its lowest point over this 10-year period. The only other time in its history it has been this low was during the recession in 2008. While these averages can show overall trends they do not fully show what happens in the data because these rates change so often.
 
