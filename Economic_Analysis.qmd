@@ -101,35 +101,45 @@ Rates are mostly steady before 2020, with Black or African American rates genera
 
 ## Inflation
 
+In this section we will look into how inflation in the United States has changed from 2016 to 2026 and why some measures of inflation move more than others. We will compare headline inflation, which includes all items, to core inflation, which leaves out food and energy, and look at food and energy on their own to see how much each one swings. Generally, headline inflation is more volatile than core inflation because food and energy prices can rise and fall quickly, and we will use the following tables and figure to analyze how much each measure varies and when those differences mattered most.
+
 ```{r}
 #| label: tbl-inflation-summary
 #| echo: false
-#| tbl-cap: "Standard Deviation of Inflation by Measure"
-# Table for Inflation Standard Deviation
+#| tbl-cap: "Spread of Monthly Inflation Rates by Measure, 2016–2026"
+
+# Table for Inflation Spread by Measure
 
 ## Coded by Katya Nirschl
 ## Reviewed by Katherine Connelly
 
-summary_inflation_by_measure <- read.csv("inflation_by_category.csv")
+inflation_boxplot_data <- read.csv("inflation_boxplot_data.csv")
+
+summary_inflation_by_measure <- inflation_boxplot_data |> 
+  mutate(
+    Measure = factor(Measure, levels = c("Headline", "Food", "Energy", "Core"))
+  ) |>
+  group_by(Measure) |>
+  summarize(
+    Median = median(Rate),
+    IQR = IQR(Rate),
+    Min = min(Rate),
+    Max = max(Rate)
+  )
 
 summary_inflation_by_measure |> 
-  kable(digits = 2) |>
+  kable(digits = 2, linesep = "") |>
   kable_styling(
-    "striped",
     position = "center",
-    row_label_position = "ccccccccccc",
     html_font = "sans-serif"
   )
-  
 ```
+  
+@tbl-inflation-summary describes the spread of monthly inflation rates from 2016 to 2026 for four measures: headline, food, energy, and core. The median is the middle monthly rate, the IQR (interquartile range) is the range covered by the middle half of months, and the minimum and maximum show the most extreme months. The headline inflation rate is the rate used most commonly. It tracks the total change in prices across an entire consumer basket, including items like food and energy, so it captures what households pay for day to day. Headline inflation had a median of 2.55 percent and ranged from 0.1 to 9.1 percent, which we will use to compare to the other measures. All four measures have similar medians, between 2.20 and 2.55 percent, so a typical month looks much the same across them. What separates them is how far they swing.
 
-@tbl-inflation-summary is a centered, two-column table titled “Standard Deviation of Inflation by Measure.” Thin horizontal rules appear above the headers, below them, and beneath the final row. The columns are “Measure” and “SD.” The rows list Headline — 2.05, Food — 2.81, Energy — 12.78, and Core — 1.43.
+We can also track food and energy individually. Food had a median of 2.45 percent but a slightly larger IQR than headline at 2.33, and its rates ranged from −0.4 to 11.4 percent, meaning its values varied somewhat more over the years. Energy is the odd one out of these measures. Its IQR of 15.35 is about nine times larger than headline's, and its monthly rates ranged from −18.9 to 41.6 percent, making it extremely volatile. Because of how much gas prices have changed over the past 10 years, with extremely high and low values, energy has the widest spread by far. Consumers should be able to recognize why the prices of these two categories vary greatly. Did your eggs get more expensive at the grocery store, or did your avocados go back to their normal prices? As for energy, U.S. gas prices climbed after COVID-19 lockdowns while oil supply lagged, then spiked to a record high in June 2022 after Russia invaded Ukraine. They surged again in 2026 after the Iran war choked shipping. Between all of these skyrocketing prices, they would drop back to normal again.
 
-This summary table presents the standard deviation of inflation from 2025 to 2026 by 4 measures: headline, food, energy, and core. The headline inflation rate is the rate used most commonly. It tracks the total change in prices across an entire consumer basket, including items like food and energy, so it captures what households pay for day to day. Its standard deviation is 2.05, which we will use to compare to the other measures.
-
-We can also track food and energy individually. Food is slightly highly than the overall inflation, sitting at 2.81, meaning its values have varied slightly more over the years. Energy is the odd one out of these measures with a standard deviation of 12.78, making it extremely volatile. Because of how much gas prices have changed over the past 10 years, with extremely high and low values, it has the largest deviation by far. Consumers should be able to recognize why the prices of these two categories vary greatly. Did your eggs get more expensive at the grocery store, or did your avocados go back to their normal prices? As for energy, U.S. gas prices climbed after COVID-19 lockdowns while oil supply lagged, then spiked to a record high in June 2022 after Russia invaded Ukraine. They surged again in 2026 after the Iran war choked shipping. Between all of these skyrocketing prices, they would drop back to normal again.
-
-The last row measures core inflation, which is just the headline inflation without including the values of prices for food and energy. Economists prefer using core inflation because its data more clearly presents underlying price trends, without the volatility of the previous two measures. Its standard deviation is 1.43, which is certainly lower than headline inflation.
+The last row measures core inflation, which is just the headline inflation without including the values of prices for food and energy. Economists prefer using core inflation because its data more clearly presents underlying price trends, without the volatility of the previous two measures. Core had a median of 2.45 percent and the narrowest range of any measure, from 1.2 to 6.6 percent. Its IQR of 1.72 is nearly the same as headline's 1.70, so in a typical month the two behave similarly. The difference appears in the extreme months, where headline fell as low as 0.1 percent and rose as high as 9.1 percent, while core never left the 1.2 to 6.6 percent range.
 
 ```{r}
 #| label: tbl-inflation
@@ -149,7 +159,6 @@ summary_annual_inflation |>
     position = "center",
     html_font = "sans-serif"
   )
-
 ```
 
 @tbl-inflation is a three-column table that compares headline and core annual inflation by year. The black title reads “Average Headline vs. Core Annual Inflation by Year.” Thin horizontal rules appear above and below the column headings and beneath the final row. The columns are Year, Headline, and Core; the rows list years 2016–2026.
@@ -169,7 +178,7 @@ These patterns suggest that the price increases of the early 2020s were broad, s
 #| fig-alt:
 #|   - "Bar chart of the standard deviation of four inflation measures, with energy the highest, then food, headline, and core the lowest."
 #|   - "Line chart of headline and core inflation from 2016 to 2026, with headline more unstable than core."
-#| layout: [[48, -4, 48]]
+#| layout-ncol: 2
 #| fig-width: 6
 #| fig-height: 5
 
@@ -185,25 +194,26 @@ Food = "#aab5d5",
 Energy = "#efc86e"
 )
 
-## Sub-figure 1: volatility bar chart ----
+## Sub-figure 1: volatility box plot ----
 
-inflation_boxplot <- summary_inflation_by_measure |>
+
+
+inflation_boxplot <- read.csv("inflation_boxplot_data.csv") |>
   mutate(
     Measure = factor(Measure, levels = c("Headline", "Food", "Energy", "Core"))
   ) |>
-  ggplot(aes(x = Measure, y = SD, fill = Measure)) +
-  geom_col() +
+  ggplot(aes(x = Measure, y = Rate, fill = Measure)) +
+  geom_boxplot(alpha = 0.7) +
   scale_fill_manual(values = measure_colors) +
   labs(
     x = "Inflation Measure",
-    y = "Standard Deviation"
+    y = "Inflation Rate (%)"
   ) +
-  theme_bw() +
+theme_bw(base_size = 14) +
   theme(
     text = element_text(family = "serif"),
-    legend.position = "bottom"
+    legend.position = "none"
   )
-
 
 ## Sub-figure 2: headline vs core line plot ----
 
@@ -221,11 +231,14 @@ inflation_line <- core_vs_headline_by_month |>
       y = "Inflation Rate (%)",
       color = "Measure"
     ) +
-  theme_bw() +
-  theme(
-    text = element_text(family = "serif"),
-    legend.position = "bottom"
-  )
+  guides(color = guide_legend(override.aes = list(linewidth = 1.5))) +
+  theme_bw(base_size = 14) +
+    theme(
+      text = element_text(family = "serif"),
+      legend.position = "bottom",
+      legend.key.width = unit(1.5, "cm"),
+      plot.title = element_text(face = "bold")
+    )
 
 ## Combine plots
 
@@ -233,9 +246,9 @@ inflation_boxplot
 inflation_line
 ```
 
-@fig-inflation The chart on the left shows how differently the four inflation measures behave. Energy stands out immediately, with the highest standard deviation of 12.78, far above food at 2.81, headline inflation at 2.05, and core inflation at 1.43. This helps us visualize the volatility of energy mentioned in @tbl-inflation-summary, and how it is the most unpredictable measure of inflation. Food is somewhat more variable than overall headline inflation, while core is the most stable measure with the lowest variability. In other words, the prices of food and especially energy can swing considerably, while the prices captured without them (the core inflation) tend to move more gradually. 
+In @fig-inflation, the chart on the left shows how differently the four inflation measures behave. All four have similar medians, so a typical month looks alike across measures, and the difference is in the spread. Energy stands out immediately, with a box far taller than the others and whiskers stretching from about −19 to over 30 percent, plus two extreme months above that. This helps us visualize the volatility of energy mentioned in @tbl-inflation-summary, and how it is the most unpredictable measure of inflation. Headline and food have tight boxes but several high outliers, shown as dots above their whiskers, from the 2021–2022 surge. Core has the shortest whiskers and only one outlier, making it the most stable measure. In other words, the prices of food and especially energy can swing considerably, while the prices captured without them (the core inflation) tend to move more gradually.
 
-The right chart shows what that volatility actually looked like over time. From 2016 through 2020, headline and core inflation moved around the two percent range, with headline inflation showing slightly larger swings up and down. Then, around 2021 ans 2022, both measures suddenly accelerated. COVID-19 disrupted supply chains and reduced the supply of goods, while energy demand and production shifted sharply, pushing food and energy prices up especially quickly.  Headline inflation climbed to almost 9 percent, and core reached roughly 6.5 percent. The trend here is that this surge was not just an increase in a few prices. It existed across many categories of items, including but not limited to food and energy. Core inflation rose substantially, which reinforces the idea that broader price pressures were present. After the peak, both measures gradually declined to the 2.5 to 3 percent range, but headline inflation continued to jump around more than core. 
+The right chart shows what that volatility actually looked like over time. From 2016 through 2020, headline and core inflation moved around the two percent range, with headline inflation showing slightly larger swings up and down. Then, around 2021 and 2022, both measures suddenly accelerated. COVID-19 disrupted supply chains and reduced the supply of goods, while energy demand and production shifted sharply, pushing food and energy prices up especially quickly.  Headline inflation climbed to almost 9 percent, and core reached roughly 6.5 percent. The trend here is that this surge was not just an increase in a few prices. It existed across many categories of items, including but not limited to food and energy. Core inflation rose substantially, which reinforces the idea that broader price pressures were present. After the peak, both measures gradually declined to the 2.5 to 3 percent range, but headline inflation continued to jump around more than core. 
 
 Together, the two charts explain why headline inflation tells a more dramatic story than core inflation. The left chart shows why headline inflation is more volatile: energy and, to a lesser extent, food experience much larger price swings than the other prices captured by core inflation. The right chart then shows when those differences mattered most, particularly during the sharp inflation surge of 2021–2022. As inflation has since fallen, the Federal Reserve has had less reason to keep raising the federal funds rate to fight rapidly accelerating prices. If headline and core inflation continue to remain near their current levels, this could create room for the federal funds rate to gradually decline or remain stable. However, because headline inflation is still somewhat above the levels seen before 2021 and continues to show short-term volatility, the Federal Reserve may remain cautious about lowering rates too quickly.
 
@@ -266,8 +279,6 @@ average_data |>
     html_font = "sans-serif"
   )
 ```
-
-A black-and-white table titled “Overall Rate Comparisons Table” presents yearly values for unemployment, underemployment, inflation, and federal funds rates. A centered subtitle reads “Table 3: Rates of Economics Monthly for the Past 10 Years.” The five-column table has bold, multi-line headings, left-aligned years, and thin horizontal rules separating rows. It lists years 2016 through 2026, with each rate shown as a decimal to several places.
 
 @tbl-rateComparisons above shows the average rate for Unemployment, Underemployment, Inflation, and Federal Funds each year. These values are very similar for every year outside of 2020 and 2021. When the Covid pandemic struck in 2020, the U.S. economy fell into a recession causing unemployment and underemployment to skyrocket and inflation rates to fall, which can be visualized on @fig-rateComparisons. These changes forced the FOMC to drop the Federal Funds Rate to its lowest point over this 10-year period. The only other time in its history it has been this low was during the recession in 2008. While these averages can show overall trends they do not fully show what happens in the data because these rates change so often.
 
