@@ -375,7 +375,9 @@ ggplot() +
   theme_bw() +
   theme(legend.position = "bottom",
         text = element_text(family = "serif"),
-        plot.title = element_text(face = "bold"))
+        plot.title = element_text(face = "bold"),
+        legend.text = element_text(size = 7),
+        legend.title = element_text(size = 10))
 
 ```
 
@@ -396,6 +398,7 @@ To get further insight on what has a bigger impact on the Federal Funds Rate, we
 Katya contributed to the project by writing the introduction and completing the data provenance and case attributes sections. She also completed the inflation section by creating two data tables and two  graphs, along with writing the explanations and descriptions for the visualizations. Katherine completed the FAIR and CARE section, author contributions, and created the data table and graph for the unemployment section, including the written explanations and descriptions beneath the visualizations. Olivia wrote the case attributions and completed the overall section, including creating the data table and graph and writing the explanations and descriptions. All group members contributed to their assigned sections and worked together to complete the overall project.
 
 {{< pagebreak >}} 
+
 ## References
 
 Bureau of Labor Statistics Data. (n.d.). Data.Bls.Gov. Retrieved December 6, 2026, from https://data.bls.gov/timeseries/CUUR0000SA0L1E?output_view=pct_12mths
@@ -418,9 +421,6 @@ OpenAI’s GPT-4o model. I provided a JPEG version of figure 4 from section
 
 {{< pagebreak >}}
 
-## Code Appendix
-
-{{< pagebreak >}}
 
 ## Code Appendix
 
