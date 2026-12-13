@@ -97,6 +97,8 @@ The summary table shows the average unemployment rate for each year from 2016 to
 
 ```{r}
 #| label: fig-unemployment
+#| fig-cap: "Unemployment Rate by Group, Jan 2016 to Present"
+#| cap-location: top
 #| fig-pos: "H"
 #| fig-alt: Scatter plot of monthly unemployment rates by race, 2016 to present, showing a sharp spike in 2020   followed by a decline and mostly lower rates thereafter.
 # Graph for Unemployment Rates
@@ -126,8 +128,7 @@ ggplot(testTable2, aes(x = Date, y = Rate, color = Race, shape = Race)) +
                                 "Black or African American" = "#6f9969",
                                 "Asian" = "#454a74",
                                 "Hispanic or Latino" = "#aab5d5")) +
-  labs(title = "Unemployment Rate by Group, Jan 2016 to Present",
-       x = "Month",
+  labs(x = "Month",
        y = "Unemployment Rate (%)") +
   theme_bw() +
   theme(legend.position = "bottom",
@@ -324,10 +325,12 @@ average_data |>
   )
 ```
 
-@tbl-rateComparisons above shows the average rate for Unemployment, Underemployment, Inflation, and Federal Funds each year. These values are very similar for every year outside of 2020 and 2021. When the Covid pandemic struck in 2020, the U.S. economy fell into a recession causing unemployment and underemployment to skyrocket and inflation rates to fall, which can be visualized on @fig-rateComparisons. These changes forced the FOMC to drop the Federal Funds Rate to its lowest point over this 10-year period. The only other time in its history it has been this low was during the recession in 2008. While these averages can show overall trends they do not fully show what happens in the data because these rates change so often.
+@tbl-rateComparisons above shows the average rate for Unemployment, Underemployment, Inflation, and Federal Funds each year. Underemployment is does not just consider those without work (unemployment), but also those working part time that want full time work. This difference can be found by subtracting Unemployment Rates from the Underemployment Rates. This specific difference is equal to those people working below what full time. These values are very similar for every year outside of 2020 and 2021. When the Covid pandemic struck in 2020, the U.S. economy fell into a recession causing unemployment and underemployment to skyrocket and inflation rates to fall, which can be visualized on @fig-rateComparisons. These changes forced the FOMC to drop the Federal Funds Rate to its lowest point over this 10-year period. The only other time in its history it has been this low was during the recession in 2008. While these averages can show overall trends they do not fully show what happens in the data because these rates change so often.
 
 ```{r}
 #| label: fig-rateComparisons
+#| fig-cap: "How Dual Mandate affects the Federal Funds Rate"
+#| cap-location: top
 #| fig-alt: "Line graph comparing federal funds, inflation, underemployment, and unemployment rates from 2016 to 2026, with sharp underemployment and unemployment spikes in 2020."
 #| fig-pos: "H"
 
@@ -363,7 +366,6 @@ ggplot() +
   ) +
   scale_color_manual(values = c("#efc86e", "#6f9969", "#aab5d5", "#454a74")) +
   labs(
-    title = "How Dual Mandate affects the Federal Funds Rate",
     x = "Year",
     y = "Rate (%)",
     color = "Indicators",
@@ -385,9 +387,9 @@ A line graph compares four economic indicators from 2016 through 2026, with year
 
 The light-blue underemployment line starts near 10%, declines to about 7% by 2019, spikes above 22% in 2020, then falls and levels near 7–8% from 2022 onward. The dark-blue unemployment line is around 5% before rising sharply to about 14% in 2020, then drops to roughly 4% and remains near that level. The green inflation line fluctuates around 2% through 2020, rises to about 6–7% in 2022, and gradually declines afterward. The gold federal funds rate rises from near 0% to about 2% by 2019, stays near 0% through 2022, then climbs to around 5% in 2023–2024 before easing to roughly 4% by 2026. The chart has a white background, gray gridlines, and colored dashed lines with distinct markers.
 
-The lines shown in @fig-rateComparisons, above show the movement of four rates throughout the past 10 years: employment, underemployment, inflation, and the federal funds rate. The lines were made using the monthly data, while the points use yearly data. This represents how the yearly averages do not get the full picture of the economy, as a lot can change in one month. Generally, the Federal Funds Rate and the Unemployment//Underemployment Rate have an inverse relationship: as unemployment increases, the FOMC lowers the federal funds rate, and vice versa. The federal funds rate responds to the unemployment rate. The graph shows this especially in 2020, when the Unemployment and Underemployment Rates skyrocket due to the Covid-19 pandemic, so the Federal Funds Rate drops to almost zero. Conversely, the Inflation Rate has a direct relationship with the Federal Funds Rate, meaning they both increase or decrease at the same time.
+The lines shown in @fig-rateComparisons, above show the movement of four rates throughout the past 10 years: employment, underemployment, inflation, and the federal funds rate. The lines were made using the monthly data, while the points use yearly data. This represents how the yearly averages do not get the full picture of the economy, as a lot can change in one month. Generally, the Federal Funds Rate and the Unemployment/Underemployment Rate have an inverse relationship: as unemployment increases, the FOMC lowers the federal funds rate, and vice versa. The federal funds rate responds to the unemployment rate. The graph shows this especially in 2020, when the Unemployment and Underemployment Rates skyrocket due to the Covid-19 pandemic, so the Federal Funds Rate drops to almost zero. Conversely, the Inflation Rate has a direct relationship with the Federal Funds Rate, meaning they both increase or decrease at the same time.
 
-With this information, we aimed to look into whether Unemployment//Underemployment or Inflation has a greater correlation to the movement of the Federal Funds Rate. Using the graph, over the past 10 years, it seems the Federal Funds Rate reacts faster to the Unemployment and Underemployment Rates. This can be visualized in @fig-rateComparisons in 2021 and 2022, the Federal Funds Rate does not go back up until the Unemployment and Underemployment Rates have dropped back down to near their normal in 2022. At the same time, the Inflation Rate began increasing in 2021 but the Federal Funds Rate was unable to move yet because of the Unemployment//Underamployment Rates.
+With this information, we aimed to look into whether Unemployment/Underemployment or Inflation has a greater correlation to the movement of the Federal Funds Rate. Using the graph, over the past 10 years, it seems the Federal Funds Rate reacts faster to the Unemployment and Underemployment Rates. This can be visualized in @fig-rateComparisons in 2021 and 2022, the Federal Funds Rate does not go back up until the Unemployment and Underemployment Rates have dropped back down to near their normal in 2022. At the same time, the Inflation Rate began increasing in 2021 but the Federal Funds Rate was unable to move yet because of the Unemployment/Underemployment Rates.
 
 To get further insight on what has a bigger impact on the Federal Funds Rate, we believe it is important to look further back because the early 2020’s are outliers from all the data that has been recorded regarding these rates. Over this 10-year period, approximately 30% of the data is abnormal, while all these rates have been around for over 70 years. Using the entire data or a random sample of years may better show the true trends of these economic rates.
 
