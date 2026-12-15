@@ -1,7 +1,6 @@
 ---
 title: "Economic Analysis"
-subtitle: "A deeper look into economic rates, and how they contribute to the 
-          Monetary Policy"
+subtitle: "A deeper look into the Dual Mandate's effect on Monetary Policy"
 authors: 
   - "Olivia Wallace"
   - "Katya Nirschl"
@@ -395,6 +394,17 @@ To get further insight on what has a bigger impact on the Federal Funds Rate, we
 
 ## Discussion
 
+The same story appeared across every part of our analysis: the economy was calm from 2016 to 2020, then had a sudden shock from the 2020 COVID-19 pandemic, followed by skyrocketing inflation and unemployment in 2021 and 2022, and a gradual return towards normalcy afterward. Each rate we studied responded to these events differently, and the federal funds rate moved in response to its dual mandate.
+
+In the unemployment section, unemployment fell steadily from 2016 to 2019, spiked sharply in 2020 when businesses closed during the pandemic, and recovered to near pre-pandemic levels by 2022. Every racial and ethnic group followed this same pattern, but the gaps between groups never closed. Black or African American workers had the highest unemployment rate in every year, while Asian workers generally had the lowest. This shows that even when the economy recovers as a whole, the recovery is not experienced equally by everyone.
+
+In the inflation section, we found that headline, food, energy, and core inflation were distinguised by how much their rates varied. Energy was by far the most volatile, while core inflation stayed more constant. This explains why headline inflation tells a more dramatic story than core inflation: food and energy prices push headline inflation up and down. At the same time, core inflation rose substantially in 2021 and 2022, showing that the inflation surge was not caused by food and energy alone but reflected broader price increases across the economy.
+
+The overall section brought these pieces together by comparing unemployment, underemployment, and inflation to the federal funds rate. When unemployment and underemployment skyrocketed in 2020, the Federal Reserve lowered the federal funds rate to nearly zero. Even when inflation began rising in 2021, the rate stayed low until unemployment and underemployment had returned closer to normal in 2022, and only then did the rate climb to around 5 percent in 2023 and 2024. Based on this period, the federal funds rate appeared to respond more quickly to unemployment than to inflation. Now that both unemployment and inflation have settled, the rate has begun to ease, though inflation remains somewhat above its pre-2021 levels.
+
+There are several directions for future work. First, as mentioned in the overall section, our ten-year window includes the pandemic, which makes a large share of our data unusual. Extending the analysis back several decades, including earlier recessions such as 2008, would show whether the Federal Reserve consistently reacts faster to unemployment than to inflation, or whether this pattern was specific to the pandemic. Second, our conclusions were based on looking at graphs and yearly averages. A future analysis could measure the relationship more precisely, for example, by calculating correlations between each rate and the federal funds rate at different time lags, to see how many months it takes for the federal funds rate to respond. Third, there may be other explanations for why the rate stayed low in 2021. One hypothesis worth testing is that the Federal Reserve expected the early rise in inflation to be temporary, which would mean its delay was a judgment about inflation rather than only a reaction to unemployment. Finally, future work could look at whether changes in the federal funds rate affect unemployment differently across racial and ethnic groups, since our unemployment section showed that the gaps between groups stayed consistent even as the overall economy changed.
+
+
 ## Author Contribution
 
 Katya contributed to the project by writing the introduction and completing the data provenance and case attributes sections. She also completed the inflation section by creating two data tables and two  graphs, along with writing the explanations and descriptions for the visualizations. Katherine completed the FAIR and CARE section, author contributions, and created the data table and graph for the unemployment section, including the written explanations and descriptions beneath the visualizations. Olivia wrote the case attributions and completed the overall section, including creating the data table and graph and writing the explanations and descriptions. All group members contributed to their assigned sections and worked together to complete the overall project.
@@ -414,15 +424,6 @@ U.S. BUREAU OF LABOR STATISTICS. (2025). 12-Month percentage change, consumer pr
 U.S. Bureau of Labor Statistics. (2025). Civilian unemployment rate. U.S. Bureau of Labor Statistics. Bls.Gov. https://www.bls.gov/charts/employment-situation/civilian-unemployment-rate.htm
 
 {{< pagebreak >}} 
-
-## GenAI Usage
-
-We used the ASU Image Accessibility AI Tool on 12/10/26, which uses
-OpenAI’s GPT-4o model. I provided a JPEG version of figure 4 from section
-4.4.
-
-{{< pagebreak >}}
-
 
 ## Code Appendix
 
