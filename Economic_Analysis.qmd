@@ -19,6 +19,7 @@ execute:
 library(tidyverse)
 library(rvest)
 library(kableExtra)
+library(knitr)
 library(ggplot2)
 ```
 
@@ -79,6 +80,7 @@ The main case attributes we looked into are unemployment, inflation, underemploy
 #| label: tbl-unemployment
 #| echo: false
 #| tbl-cap: "Unemployment Rates by Race"
+#| tbl-pos: "H"
 # Table for Unemployment Rates
 
 ## Coded by Katherine Connelly
@@ -87,8 +89,10 @@ The main case attributes we looked into are unemployment, inflation, underemploy
 unemployment_rate <- read.csv("UnemploymentSummary.csv", check.names = FALSE)
 
 unemployment_rate |> 
-  kable(digits = 2) |> 
-  kableExtra::kable_styling(bootstrap_options = "striped")
+  kable(digits = 2, format = "latex", booktabs = TRUE, linesep = "") |> 
+  kableExtra::kable_styling(
+    latex_options = "striped"
+    )
 
 ```
 
@@ -166,6 +170,7 @@ In this section we will look into how inflation in the United States has changed
 #| label: tbl-inflation-summary
 #| echo: false
 #| tbl-cap: "Spread of Monthly Inflation Rates by Measure, 2016–2026"
+#| tbl-pos: "H"
 
 # Table for Inflation Spread by Measure
 
@@ -188,8 +193,14 @@ summary_inflation_by_measure <- inflation_boxplot_data |>
   )
 
 summary_inflation_by_measure |> 
-  kable(digits = 2, linesep = "") |>
+  kable(
+    digits = 2,
+    format = "latex",
+    booktabs = TRUE, 
+    linesep = ""
+    ) |>
   kable_styling(
+    latex_options = "striped",
     position = "center",
     html_font = "sans-serif"
   )
@@ -205,6 +216,7 @@ The last row measures core inflation, which is just the headline inflation witho
 #| label: tbl-inflation
 #| echo: false
 #| tbl-cap: "Average Headline vs. Core Annual Inflation by Year"
+#| tbl-pos: "H"
 
 # Table for Inflation Rate
 
@@ -214,8 +226,14 @@ The last row measures core inflation, which is just the headline inflation witho
 summary_annual_inflation <- read.csv("annual_inflation.csv")
 
 summary_annual_inflation |> 
-  kable(digits = 2, linesep = "") |>
+  kable(
+    digits = 2,
+    format = "latex",
+    booktabs = TRUE, 
+    linesep = ""
+    ) |>
   kable_styling(
+    latex_options = "striped",
     position = "center",
     html_font = "sans-serif"
   )
@@ -321,7 +339,7 @@ In this section we will look into how the overall unemployment rate and inflatio
 
 ```{r}
 #| label: tbl-rateComparisons
-#| fig-pos: "H"
+#| tbl-pos: "H"
 
 # Table for all Rate Comparisons
 
@@ -335,10 +353,13 @@ average_data |>
     digits = 2,
     caption = "Rates of Economics Monthly for the Past 10 Years",
     col.names = c("Year", "Unemployment Rate", "Underemployment Rate",
-                  "Inflation Rate", "Federal Funds Rate")
+                  "Inflation Rate", "Federal Funds Rate"),
+    format = "latex",
+    booktabs = TRUE, 
+    linesep = ""
     ) |>
   kable_styling(
-    "striped",
+    latex_options = "striped",
     position = "center",
     row_label_position = "ccccccccccc",
     html_font = "sans-serif"
