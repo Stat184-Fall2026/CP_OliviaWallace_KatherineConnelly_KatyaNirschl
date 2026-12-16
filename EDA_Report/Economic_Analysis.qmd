@@ -86,7 +86,7 @@ The main case attributes we looked into are unemployment, inflation, underemploy
 ## Coded by Katherine Connelly
 ## Reviewed by Olivia Wallace
 
-unemployment_rate <- read.csv("UnemploymentSummary.csv", check.names = FALSE)
+unemployment_rate <- read.csv("EDA_CSVs/UnemploymentSummary.csv", check.names = FALSE)
 
 unemployment_rate |> 
   kable(digits = 2, format = "latex", booktabs = TRUE, linesep = "") |> 
@@ -112,7 +112,7 @@ The summary table shows the average unemployment rate for each year from 2016 to
 ## Reviewed by Katya Nirschl
 
 # Read original monthly data
-test_table_2 <- read.csv("Unemployment.csv", check.names = FALSE)
+test_table_2 <- read.csv("EDA_CSVs/Unemployment.csv", check.names = FALSE)
 
 # Reshape the data for the graph
 test_table_2 <- test_table_2 |>
@@ -177,7 +177,7 @@ In this section we will look into how inflation in the United States has changed
 ## Coded by Katya Nirschl
 ## Reviewed by Katherine Connelly
 
-inflation_boxplot_data <- read.csv("inflation_boxplot_data.csv")
+inflation_boxplot_data <- read.csv("EDA_CSVs/inflation_boxplot_data.csv")
 
 summary_inflation_by_measure <- inflation_boxplot_data |> 
   mutate(
@@ -223,7 +223,7 @@ The last row measures core inflation, which is just the headline inflation witho
 ## Coded by Katya Nirschl
 ## Reviewed by Katherine Connelly
 
-summary_annual_inflation <- read.csv("annual_inflation.csv")
+summary_annual_inflation <- read.csv("EDA_CSVs/annual_inflation.csv")
 
 summary_annual_inflation |> 
   kable(
@@ -274,7 +274,7 @@ measure_colors <- c(
 
 
 
-inflation_boxplot <- read.csv("inflation_boxplot_data.csv") |>
+inflation_boxplot <- read.csv("EDA_CSVs/inflation_boxplot_data.csv") |>
   mutate(
     Measure = factor(Measure, 
                      levels = c("Headline", "Food", "Energy", "Core"))
@@ -294,7 +294,7 @@ theme_bw(base_size = 14) +
 
 ## Sub-figure 2: headline vs core line plot ----
 
-core_vs_headline_by_month <- read.csv("monthly_inflation.csv")
+core_vs_headline_by_month <- read.csv("EDA_CSVs/monthly_inflation.csv")
 
 inflation_line <- core_vs_headline_by_month |>
   mutate(Date = as.Date(Date)) |> 
@@ -346,7 +346,7 @@ In this section we will look into how the overall unemployment rate and inflatio
 ## Coded by Olivia Wallace
 ## Reviewed by Katya Nirschl
 
-average_data <- read.csv("average_data.csv")
+average_data <- read.csv("EDA_CSVs/average_data.csv")
 
 average_data |>
   kable(
@@ -380,9 +380,9 @@ average_data |>
 ## Coded by Olivia Wallace
 ## Reviewed by Katherine Connelly
 
-line_data <- read.csv("line_data.csv")
+line_data <- read.csv("EDA_CSVs/line_data.csv")
 
-point_data <- read.csv("point_data.csv")
+point_data <- read.csv("EDA_CSVs/point_data.csv")
 
 ggplot() + 
   geom_line(
