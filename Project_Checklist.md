@@ -36,7 +36,7 @@ The following checklists provide your team with an expanded listing of all eleme
 ## Coding/Executing Tasks
 - [x] Check your data and perform any necessary data tidying, wrangling, and cleaning.
 - [x] Make sure that all code chunks have headers that include who was the lead code writer and who reviewed the code.
-- [ ] All code should be written according to a Style Guide of your choice. List this Style Guide as a code comment in your first code chunk.
+- [x] All code should be written according to a Style Guide of your choice. List this Style Guide as a code comment in your first code chunk.
   - [x] *Each* team member must take the lead role for at least two code chunks and be the reviewer for each other member.
 - [x] Conduct Exploratory Data Analysis
   - [ ] Prepare a reproducible report; see the [EDA Report Checklist](#eda-report) for more details.
@@ -54,7 +54,7 @@ The following checklists provide your team with an expanded listing of all eleme
 The primary product your team must produce is a reproducible Exploratory Data Analysis Report for your selected data. The following checklist highlights what all your team must include in this report.
 
 - [x] The report must leverage Quarto and result in a rendered, professional looking PDF.
-- [ ] Sections of the Report
+- [x] Sections of the Report
   - [x] Introduction: Set the stage for your analysis, explain your interest in the data (e.g., answer "why these data?"), and why the reader might want to also be interested in this work.
   - [x] Data Provenance: explain as fully as possible answers to the following questions for *every* data set your team uses:
     - Who collected the data?
@@ -67,8 +67,8 @@ The primary product your team must produce is a reproducible Exploratory Data An
   - [x] Explain how the data satisfy both the FAIR and CARE principles and/or fall short of satisfying these principles.
   - [x] Describe what case attributes you'll focus your analysis on (mention if they are originally part of your data or if you created them out of other case attributes in your data).
   - [x] Your Analysis and Narrative: this is where you'll have your various tables and plots/graphs and have your narrative text that should enhance someone's understanding of the data and what we can learn from the data.
-  - [ ] Discussion: your team should end your report with a synthesis of your prior narrative and include suggestions for where you might want to go next with any analyses and hypotheses (i.e., suggestions for future work).
-  - [ ] An Author Contribution section where you list who did what. Draw on the [Contributor Role Taxonomy](https://credit.niso.org/) to help you.
+  - [x] Discussion: your team should end your report with a synthesis of your prior narrative and include suggestions for where you might want to go next with any analyses and hypotheses (i.e., suggestions for future work).
+  - [x] An Author Contribution section where you list who did what. Draw on the [Contributor Role Taxonomy](https://credit.niso.org/) to help you.
   - [x] References section: You should properly cite any work you reference (including data) according to your choice of citation style. We've included files for APA7 and MLA9 as part of this template. If you want to use a different citation style, you will need download the CSL file from the [Zotero Style Respository](https://www.zotero.org/styles/) and include it in your team's repo.
   - [x] genAI Disclosure: if your team used genAI to generate alt text or long descriptions for any plot/graph, you must disclose and properly site that usage in this section. For *each* usage, you must cite all of the following:
     - Details on the which GenAI tool you used, including version information.
