@@ -1,0 +1,479 @@
+---
+title: "Economic Analysis"
+subtitle: "A deeper look into the Dual Mandate's effect on Monetary Policy"
+authors: 
+  - "Olivia Wallace"
+  - "Katya Nirschl"
+  - "Katherine Connelly"
+format: pdf
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+# Load Packages
+# Style Guide: https://style.tidyverse.org/
+
+library(tidyverse)
+library(rvest)
+library(kableExtra)
+library(knitr)
+library(ggplot2)
+```
+
+## Introduction
+
+Every few weeks, the Central Bank of the United States, also known as Federal Reserve or the Fed, makes an important decision. They choose whether to raise, lower, or hold the federal funds rate, which is the interest rate that banks charge each other for overnight loans. This number ripples out into many parts of daily life, such as the interest on car loans, credit cards, mortgages, and student loans, as well as how willing businesses are to borrow money and hire new workers. The Federal Reserve makes these decisions with two main goals in mind, known as its dual mandate: keeping employment as high as possible and keeping prices stable. Because of this, unemployment and inflation are two of the most important signals the Federal Reserve watches when deciding where to set the rate.
+
+We chose these data because the past ten years have been an unusual period in recent U.S. economic history. From 2016 to 2019, the economy was steady, with low unemployment and inflation near 2 percent. Then the COVID-19 pandemic caused unemployment to spike in 2020, and only two years later inflation rose to levels the country had not seen in decades, making February 2020 to April 2020 the shortest and almost deepest in US history, second to only the Great Depression. These sudden factor shifts forced the Federal Reserve to move the federal funds rate quickly in both directions, which makes this period a useful case for seeing how the rate responds when the economy changes. Using data from the Bureau of Labor Statistics and the Federal Reserve Bank of St. Louis, we looked at unemployment across racial and ethnic groups, underemployment, several measures of inflation, and the federal funds rate from 2016 to 2026.
+
+Readers should care about this work because these rates affect everyone, not just economists. Higher unemployment can make it harder to find a job after graduating, and higher inflation means each paycheck buys less at the grocery store or the gas pump. Understanding how the Federal Reserve reacts to these changes can help explain why borrowing suddenly becomes cheaper or more expensive. It is also important to stay educated and updated with the economy because many politicians run their campaigns with certain plans and promises that future voters should comprehend. In this report, we first look at how unemployment changed over time and across groups, then examine why some measures of inflation are more volatile than others, and finally compare all of these rates to see whether the federal funds rate responds more closely to unemployment or to inflation.
+
+## Data Provinence
+
+### Civilian Unemployment Rate
+
+U.S. Bureau of Labor Statistics. (2026c). Civilian unemployment rate [Data set]. Retrieved December 6, 2026, from https://www.bls.gov/charts/employment-situation/civilian-unemployment-rate.htm
+
+The civilian unemployment rate data were collected through the Current Population Survey (CPS), which the U.S. Census Bureau runs every month on behalf of the Bureau of Labor Statistics (BLS), and BLS publishes the results. In the original survey, the cases are households and the people living in them, from a scientifically selected sample of roughly 60,000 households. In our data set, each case is one month from November 2006 to November 2026, with the unemployment rate for the total population and by age, sex, and race. For our analysis, we used the total rate and the rates for White, Black or African American, Asian, and Hispanic or Latino people from January 2016 onward. The CPS has been running since 1940 and is collected every month, with questions about the week that includes the 12th of the month. The data were collected across the United States and cover the civilian noninstitutional population, so people in prisons, nursing homes, or on active military duty are not included. The CPS was created to measure employment and unemployment in the United States, and it is the source of the official national unemployment rate. Census interviewers collect the data by contacting a responsible adult in each household in person or by phone, and each household is interviewed for 8 months spread over a 16-month period. 
+
+### Alternative Measures of Labor Underutilization (Table A-15)
+
+The full citation for these data is: U.S. Bureau of Labor Statistics. (2026d). Table A-15. Alternative measures of labor underutilization [Data set]. Retrieved December 6, 2026, from https://www.bls.gov/webapps/legacy/cpsatab15.htm
+
+The underemployment data were also collected through the Current Population Survey (CPS), which the U.S. Census Bureau runs every month on behalf of the Bureau of Labor Statistics (BLS), and BLS publishes the results in Table A-15. In the original survey, the cases are households and the people living in them, from a sample of roughly 60,000 households. In our data set, each case is one month, with the U-6 underemployment rate, which counts unemployed people along with people working part time who want full-time work and people who want a job but have stopped looking. We used data from 2016 to 2026. The data are collected every month, with questions about the week that includes the 12th of the month. The data were collected across the United States and cover the civilian noninstitutional population. BLS publishes Table A-15 to show a wider picture of how much of the labor force is not being fully used, since the official unemployment rate leaves out people who are working part time but want more hours or who have given up looking for work. Census interviewers collect the data by contacting households in person or by phone, and each household is interviewed for 8 months spread over a 16-month period. 
+
+### Consumer Price Index, Selected Categories
+
+U.S. Bureau of Labor Statistics. (2026a). 12-month percentage change, Consumer Price Index, selected categories [Data set]. Retrieved December 6, 2026, from https://www.bls.gov/charts/consumer-price-index/consumer-price-index-by-category-line-chart.htm
+
+The headline, food, and energy inflation data were collected by the Bureau of Labor Statistics (BLS) through the Consumer Price Index (CPI). In the original data, the cases are individual prices of goods and services, and BLS gathers about 94,000 prices plus about 8,000 rent quotes from housing units every month. In our data set, each case is one month, with the 12-month percent change for all items (headline), food, energy, and other categories. For our analysis, we used headline, food, and energy from 2016 to 2026. Prices are collected every month, spread over the whole month in three pricing periods. They are collected in 75 urban areas across the country, from about 6,000 housing units and about 23,000 retail locations such as supermarkets, department stores, gas stations, and hospitals. Our data use the CPI for All Urban Consumers (CPI-U), which reflects the spending of urban consumers who make up more than 90 percent of the population. The CPI was created to measure the average change over time in the prices urban consumers pay for a market basket of goods and services, and it is used to track inflation and to adjust wages and benefits for changes in the cost of living. BLS data collectors gather most prices by visiting stores in person or by phone, and some come directly from websites. To decide which stores to sample, BLS uses data from the Consumer Expenditure Survey. 
+
+### Consumer Price Index, All Items Less Food and Energy
+
+https://data.bls.gov/timeseries/CUUR0000SA0L1E?output_view=pct_12mths
+
+The core inflation data were collected by the Bureau of Labor Statistics (BLS) through the Consumer Price Index (CPI). BLS publishes this series under the ID CUUR0000SA0L1E. In the original data, the cases are individual prices of goods and services, excluding food and energy. In our data set, each case is one month, with the 12-month percent change for all items less food and energy, also known as core inflation. We used this data set for the inflation rate in our overall section, from 2016 to 2026. Prices are collected every month, spread over the whole month in three pricing periods, in 75 urban areas across the United States. This series uses the CPI for All Urban Consumers (CPI-U), which reflects the spending of urban consumers who make up more than 90 percent of the population. BLS publishes core inflation because removing food and energy, which change quickly, makes it easier to see longer-term price trends. BLS data collectors gather most prices by visiting stores in person or by phone, and some come directly from websites, using the Consumer Expenditure Survey to decide which stores to sample. The full citation for these data is: U.S. Bureau of Labor Statistics. (2026b). All items less food and energy in U.S. city average, all urban consumers, not seasonally adjusted [CUUR0000SA0L1E] [Data set]. 
+
+### Federal Funds Effective Rate
+
+Board of Governors of the Federal Reserve System (US). (2026). Federal funds effective rate [FEDFUNDS] [Data set]. FRED, Federal Reserve Bank of St. Louis. Retrieved December 6, 2026, from https://fred.stlouisfed.org/series/FEDFUNDS
+
+The federal funds rate data were collected by the Federal Reserve. The Federal Reserve Bank of New York calculates the effective federal funds rate from daily transaction data reported under the authority of the Federal Reserve Board of Governors, and we downloaded the monthly version from FRED, the Federal Reserve Bank of St. Louis's data website. In the original data, the cases are overnight loans between banks, made up of unsecured U.S.-dollar borrowing by depository institutions from other depository institutions and certain other entities, mostly government-sponsored enterprises. In our data set, each case is one month, with the average effective federal funds rate for that month, from 2016 to 2026. The rate is calculated every business day, and the New York Fed publishes the rate for the previous business day at about 9:00 a.m. The data come from banks in the United States, including domestic banks and U.S. branches and agencies of foreign banks. The Federal Open Market Committee sets a target rate or range for the federal funds market, and the effective rate is collected to show where trading actually happened, making it one of the main measures of the Federal Reserve's monetary policy. The rate is calculated as a volume-weighted median of overnight transactions reported on the FR 2420 Report of Selected Money Market Rates, meaning it is the rate where half of the day's borrowing volume was at or below it. 
+
+## FAIR and CARE
+
+It's important that the data we used satisfies the FAIR and CARE principles. For FAIR, our data was found from reliable sources, including the Bureau of Labor Statistics (BLS). Our data was accessible through the BLS website, where we were able to download and save the data as CSV files. The data was easy to interpret since they could be found as CSV files. We clean and organize the data by removing unnecessary dates and formatting the variables for analysis. We can be reused to create, compare, and study trends over time.
+
+The CARE principles focus on making sure data is being used responsibly and ethically. The data can benefit and help peop;e understand unemployment trends across different demographic groups. The BLS is responsible for collecting and publishing the data, meaning it is accessible to anyone who wants to access and analyze it. As a group, we have the responsibility to accurately represent the data in our project. We cleaned and organized the data carefully to avoid misleading graphs or conclusions. When using our data, we considered how our findings could affect people and made sure our analysis does not create misleading conclusions.
+
+## Case Attributes
+
+The main case attributes we looked into are unemployment, inflation, underemployment, and the federal funds rate. All of the values are rates. Within unemployment we looked into the overall rate, the unemployment rate for white people, black or African American people, Asian people, and Hispanic or Latino people within the United States. We also looked deeper into inflation in which case attributes of headline inflation, food inflation, energy inflation, and core inflation were used as case attributes. 
+
+
+## Unemployment
+
+```{r}
+#| label: tbl-unemployment
+#| echo: false
+#| tbl-cap: "Unemployment Rates by Race"
+#| tbl-pos: "H"
+# Table for Unemployment Rates
+
+## Coded by Katherine Connelly
+## Reviewed by Olivia Wallace
+
+unemployment_rate <- read.csv("UnemploymentSummary.csv", check.names = FALSE)
+
+unemployment_rate |> 
+  kable(digits = 2, format = "latex", booktabs = TRUE, linesep = "") |> 
+  kableExtra::kable_styling(
+    latex_options = "striped"
+    )
+
+```
+
+Long description: A black-and-white table titled “Unemployment Rates Table” lists January unemployment rates from 2016 through 2026. Six columns show Month, Total, White, Black or African American, Asian, and Hispanic or Latino. Thin horizontal rules separate the rows; no vertical grid lines are visible. Rates are shown to one decimal place, with no units specified. The Black or African American rate is highest in each year shown. 
+
+The summary table shows the average unemployment rate for each year from 2016 to 2026, including the overall rate and the rates for different racial and ethnic groups. From 2016 to 2019, the average unemployment rate gradually decreased, which could be related to a growing economy and more people finding jobs during those years. In 2020, unemployment increased significantly. This was because of the COVID-19 pandemic, which caused many businesses to close or reduce their employees, leaving many people without jobs. After 2020, unemployment began to decrease as businesses reopened, people returned to work, and the economy started to recover. In more recent years, unemployment has started to increase slightly again. This could be because of changes in the economy, including higher costs, interest rates, and businesses slowing down their hiring. When looking at the table, besides from the pandemic years, the average unemployment rates stayed relatively consistent, with smaller changes from year to year compared to the large increase in 2020. 
+
+```{r}
+#| label: fig-unemployment
+#| fig-cap: "Unemployment Rate by Group, Jan 2016 to Present"
+#| cap-location: top
+#| fig-pos: "H"
+#| fig-alt: "Scatter plot of monthly unemployment rates by race, 2016 to present, showing a sharp spike in 2020   followed by a decline and mostly lower rates thereafter."
+# Graph for Unemployment Rates
+
+## Coded by Katherine Connelly
+## Reviewed by Katya Nirschl
+
+# Read original monthly data
+test_table_2 <- read.csv("Unemployment.csv", check.names = FALSE)
+
+# Reshape the data for the graph
+test_table_2 <- test_table_2 |>
+  mutate(across(-Month, as.numeric)) |>
+  pivot_longer(
+    cols = -Month,
+    names_to = "Race",
+    values_to = "Rate"
+    )
+
+# Convert Month to Date format
+test_table_2$Date <- as.Date(
+  paste("01", test_table_2$Month), 
+  format = "%d %b %Y"
+  )
+
+# Create the graph
+ggplot(test_table_2, aes(x = Date, y = Rate, color = Race, shape = Race)) +
+  geom_point() +
+  scale_color_manual(
+    values = c("Total" = "#EDA247",
+               "White" = "#57C4AD",
+               "Black or African American" = "#DB4325",
+               "Asian" = "#006164",
+               "Hispanic or Latino" = "#7B5EA7")
+                     ) +
+  labs(
+    x = "Month",
+    y = "Unemployment Rate (%)"
+    ) +
+  theme_bw() +
+  theme(
+    legend.position = "bottom",
+    text = element_text(family = "serif"),
+    plot.title = element_text(face = "bold"),
+    legend.text = element_text(size = 8)
+    )
+
+```
+
+Long description: A scatter plot shows monthly unemployment rates by race from January 2016 to the present. The horizontal axis is labeled “Month,” with years from 2016 through 2026; the vertical axis is labeled “Unemployment Rate (%)” and has grid lines at 5%, 10%, and 15%. Six marker styles distinguish the groups: Asian (navy circles), Black or African American (green triangles), Hispanic or Latino (light-blue squares), Total (gold plus signs), and White (green outlined squares with an X).
+
+Rates are mostly steady before 2020, with Black or African American rates generally highest and Asian rates among the lowest. Around 2020, all groups rise sharply; the plotted peaks range from about 13% to above 18%. Rates then decline through 2021 and remain mostly between about 2% and 6% afterward, with a modest rise for several groups around 2025–2026.
+
+The graph shows the monthly unemployment rates in the United States from January 2016 through 2026 for the overall population and different racial and ethnic groups. The yearly averages for these groups can also be seen in @fig-unemployment. From 2016 through 2019, unemployment generally decreased over time, with some small changes from month to month. In 2020, unemployment spiked sharply across all groups due to the COVID-19 pandemic. When many businesses closed, reduced hours, or laid off employees, unemployment rose quickly. After this spike, unemployment gradually decreased as businesses reopened and people were able to return to work. By around 2022, the rates had dropped closer to where they were before the pandemic. 
+
+Another thing that stands out in the graph is that different groups generally follow a similar pattern over time, especially during the large increase in 2020 and the decrease that followed. However, there are still differences between the groups throughout the years. Black or African American individuals consistently had higher unemployment rates than the other groups, while Asian individuals generally had lower rates. After the large changes during COVID-19, the unemployment rates became more stable, with smaller changes from month to month. In recent years, there have been some slight increases and decreases, but nothing like the large spike seen in 2020. Overall, the graph shows how unemployment rates changed over time for each racial and ethnic group, while also showing that differences in unemployment between the groups remained consistent throughout the years. 
+
+
+## Inflation
+
+In this section we will look into how inflation in the United States has changed from 2016 to 2026 and why some measures of inflation move more than others. We will compare headline inflation, which includes all items, to core inflation, which leaves out food and energy, and look at food and energy on their own to see how much each one swings. Generally, headline inflation is more volatile than core inflation because food and energy prices can rise and fall quickly, and we will use the following tables and figure to analyze how much each measure varies and when those differences mattered most.
+
+```{r}
+#| label: tbl-inflation-summary
+#| echo: false
+#| tbl-cap: "Spread of Monthly Inflation Rates by Measure, 2016–2026"
+#| tbl-pos: "H"
+
+# Table for Inflation Spread by Measure
+
+## Coded by Katya Nirschl
+## Reviewed by Katherine Connelly
+
+inflation_boxplot_data <- read.csv("inflation_boxplot_data.csv")
+
+summary_inflation_by_measure <- inflation_boxplot_data |> 
+  mutate(
+    Measure = factor(Measure,
+                     levels = c("Headline", "Food", "Energy", "Core"))
+  ) |>
+  group_by(Measure) |>
+  summarize(
+    Median = median(Rate),
+    IQR = IQR(Rate),
+    Min = min(Rate),
+    Max = max(Rate)
+  )
+
+summary_inflation_by_measure |> 
+  kable(
+    digits = 2,
+    format = "latex",
+    booktabs = TRUE, 
+    linesep = ""
+    ) |>
+  kable_styling(
+    latex_options = "striped",
+    position = "center",
+    html_font = "sans-serif"
+  )
+```
+  
+@tbl-inflation-summary describes the spread of monthly inflation rates from 2016 to 2026 for four measures: headline, food, energy, and core. The median is the middle monthly rate, the IQR (interquartile range) is the range covered by the middle half of months, and the minimum and maximum show the most extreme months. The headline inflation rate is the rate used most commonly. It tracks the total change in prices across an entire consumer basket, including items like food and energy, so it captures what households pay for day to day. Headline inflation had a median of 2.55 percent and ranged from 0.1 to 9.1 percent, which we will use to compare to the other measures. All four measures have similar medians, between 2.20 and 2.55 percent, so a typical month looks much the same across them. What separates them is how far they swing.
+
+We can also track food and energy individually. Food had a median of 2.45 percent but a slightly larger IQR than headline at 2.33, and its rates ranged from −0.4 to 11.4 percent, meaning its values varied somewhat more over the years. Energy is the odd one out of these measures. Its IQR of 15.35 is about nine times larger than headline's, and its monthly rates ranged from −18.9 to 41.6 percent, making it extremely volatile. Because of how much gas prices have changed over the past 10 years, with extremely high and low values, energy has the widest spread by far. Consumers should be able to recognize why the prices of these two categories vary greatly. Did your eggs get more expensive at the grocery store, or did your avocados go back to their normal prices? As for energy, U.S. gas prices climbed after COVID-19 lockdowns while oil supply lagged, then spiked to a record high in June 2022 after Russia invaded Ukraine. They surged again in 2026 after the Iran war choked shipping. Between all of these skyrocketing prices, they would drop back to normal again.
+
+The last row measures core inflation, which is just the headline inflation without including the values of prices for food and energy. Economists prefer using core inflation because its data more clearly presents underlying price trends, without the volatility of the previous two measures. Core had a median of 2.45 percent and the narrowest range of any measure, from 1.2 to 6.6 percent. Its IQR of 1.72 is nearly the same as headline's 1.70, so in a typical month the two behave similarly. The difference appears in the extreme months, where headline fell as low as 0.1 percent and rose as high as 9.1 percent, while core never left the 1.2 to 6.6 percent range.
+
+```{r}
+#| label: tbl-inflation
+#| echo: false
+#| tbl-cap: "Average Headline vs. Core Annual Inflation by Year"
+#| tbl-pos: "H"
+
+# Table for Inflation Rate
+
+## Coded by Katya Nirschl
+## Reviewed by Katherine Connelly
+
+summary_annual_inflation <- read.csv("annual_inflation.csv")
+
+summary_annual_inflation |> 
+  kable(
+    digits = 2,
+    format = "latex",
+    booktabs = TRUE, 
+    linesep = ""
+    ) |>
+  kable_styling(
+    latex_options = "striped",
+    position = "center",
+    html_font = "sans-serif"
+  )
+```
+
+@tbl-inflation shows that inflation in the United States moved through a clear cycle between 2016 and 2026. Both measures stayed near 2 percent in the late 2010s, rose sharply in 2021 and peaked in 2022, then eased in the years that followed. Headline inflation moved much more than core inflation. It rose from 1.22 percent in 2020 to 8.00 percent in 2022, while core peaked at 6.11 percent, which fits the idea that volatile food and energy prices push headline inflation up and down more than core. Inflation peaked in 2022 because pandemic-era supply chain disruptions and strong consumer demand were already pushing prices up, and Russia's invasion of Ukraine that February sent energy and food prices sharply higher. By 2026, headline inflation was 3.30 percent and core was 2.60 percent. That is below the 2022 peak but still above where headline stood before 2021.
+
+These patterns suggest that the price increases of the early 2020s were broad, since core inflation rose too, but that food and energy made the swings larger, as shown by the volatility in @tbl-inflation-summary. These figures are yearly averages, so they smooth over what happened from month to month and do not show the full story. A year with a moderate average could still include a sharp spike or drop, and the timing of changes, such as which month inflation peaked within 2022, cannot be seen in these tables.
+
+```{r}
+#| label: fig-inflation
+#| echo: false
+#| fig-cap: "Why Headline Inflation Is More Volatile Than Core Inflation"
+#| cap-location: top
+#| fig-subcap:
+#|   - "Volatility by measure"
+#|   - "Headline vs. core over time"
+#| fig-alt:
+#|   - "Bar chart of the standard deviation of four inflation measures, with energy the highest, then food, headline, and core the lowest."
+#|   - "Line chart of headline and core inflation from 2016 to 2026, with headline more unstable than core."
+#| layout-ncol: 2
+#| fig-width: 6
+#| fig-height: 5
+
+# Graphs for Inflation Standard Deviation and Inflation Rate
+
+## Coded by Katya Nirschl
+## Reviewed by Olivia Wallace
+
+measure_colors <- c(
+  Headline = "#006164",
+  Core = "#DB4325",
+  Food = "#EDA247",
+  Energy = "#57C4AD"
+)
+
+## Sub-figure 1: volatility box plot ----
+
+
+
+inflation_boxplot <- read.csv("inflation_boxplot_data.csv") |>
+  mutate(
+    Measure = factor(Measure, 
+                     levels = c("Headline", "Food", "Energy", "Core"))
+  ) |>
+  ggplot(aes(x = Measure, y = Rate, fill = Measure)) +
+  geom_boxplot(alpha = 0.7) +
+  scale_fill_manual(values = measure_colors) +
+  labs(
+    x = "Inflation Measure",
+    y = "Inflation Rate (%)"
+  ) +
+theme_bw(base_size = 14) +
+  theme(
+    text = element_text(family = "serif"),
+    legend.position = "none"
+  )
+
+## Sub-figure 2: headline vs core line plot ----
+
+core_vs_headline_by_month <- read.csv("monthly_inflation.csv")
+
+inflation_line <- core_vs_headline_by_month |>
+  mutate(Date = as.Date(Date)) |> 
+  ggplot(aes(x = Date)) +
+  geom_line(aes(y = Headline, color = "Headline"), linewidth = .8) +
+  geom_line(
+    aes(y = Core, color = "Core"), 
+    linewidth = .8, 
+    linetype = "dashed"
+    ) +
+  scale_color_manual(values = measure_colors) +
+  scale_x_date(date_breaks = "2 years", date_labels = "%Y") +
+    labs(
+      x = "Year",
+      y = "Inflation Rate (%)",
+      color = "Measure"
+    ) +
+  guides(color = guide_legend(override.aes = list(linewidth = 1.5))) +
+  theme_bw(base_size = 14) +
+    theme(
+      text = element_text(family = "serif"),
+      legend.position = "bottom",
+      legend.key.width = unit(1.5, "cm"),
+      plot.title = element_text(face = "bold")
+    )
+
+## Combine plots
+
+inflation_boxplot
+inflation_line
+```
+
+In @fig-inflation, the chart on the left shows how differently the four inflation measures behave. All four have similar medians, so a typical month looks alike across measures, and the difference is in the spread. Energy stands out immediately, with a box far taller than the others and whiskers stretching from about −19 to over 30 percent, plus two extreme months above that. This helps us visualize the volatility of energy mentioned in @tbl-inflation-summary, and how it is the most unpredictable measure of inflation. Headline and food have tight boxes but several high outliers, shown as dots above their whiskers, from the 2021–2022 surge. Core has the shortest whiskers and only one outlier, making it the most stable measure. In other words, the prices of food and especially energy can swing considerably, while the prices captured without them (the core inflation) tend to move more gradually.
+
+The right chart shows what that volatility actually looked like over time. From 2016 through 2020, headline and core inflation moved around the two percent range, with headline inflation showing slightly larger swings up and down. Then, around 2021 and 2022, both measures suddenly accelerated. COVID-19 disrupted supply chains and reduced the supply of goods, while energy demand and production shifted sharply, pushing food and energy prices up especially quickly.  Headline inflation climbed to almost 9 percent, and core reached roughly 6.5 percent. The trend here is that this surge was not just an increase in a few prices. It existed across many categories of items, including but not limited to food and energy. Core inflation rose substantially, which reinforces the idea that broader price pressures were present. After the peak, both measures gradually declined to the 2.5 to 3 percent range, but headline inflation continued to jump around more than core. 
+
+Together, the two charts explain why headline inflation tells a more dramatic story than core inflation. The left chart shows why headline inflation is more volatile: energy and, to a lesser extent, food experience much larger price swings than the other prices captured by core inflation. The right chart then shows when those differences mattered most, particularly during the sharp inflation surge of 2021–2022. As inflation has since fallen, the Federal Reserve has had less reason to keep raising the federal funds rate to fight rapidly accelerating prices. If headline and core inflation continue to remain near their current levels, this could create room for the federal funds rate to gradually decline or remain stable. However, because headline inflation is still somewhat above the levels seen before 2021 and continues to show short-term volatility, the Federal Reserve may remain cautious about lowering rates too quickly.
+
+## Overall
+
+In this section we will look into how the overall unemployment rate and inflation rate as analyzed above along with the underemployment rate affect the federal funds rate. Generally, the federal funds rate will move as a result of the other rates moving, and we will use the following visualizations to analyze how quickly and how much it moves.
+
+```{r}
+#| label: tbl-rateComparisons
+#| tbl-pos: "H"
+
+# Table for all Rate Comparisons
+
+## Coded by Olivia Wallace
+## Reviewed by Katya Nirschl
+
+average_data <- read.csv("average_data.csv")
+
+average_data |>
+  kable(
+    digits = 2,
+    caption = "Rates of Economics Monthly for the Past 10 Years",
+    col.names = c("Year", "Unemployment Rate", "Underemployment Rate",
+                  "Inflation Rate", "Federal Funds Rate"),
+    format = "latex",
+    booktabs = TRUE, 
+    linesep = ""
+    ) |>
+  kable_styling(
+    latex_options = "striped",
+    position = "center",
+    row_label_position = "ccccccccccc",
+    html_font = "sans-serif"
+  )
+```
+
+@tbl-rateComparisons above shows the average rate for Unemployment, Underemployment, Inflation, and Federal Funds each year. Underemployment is does not just consider those without work (unemployment), but also those working part time that want full time work. This difference can be found by subtracting Unemployment Rates from the Underemployment Rates. This specific difference is equal to those people working below what full time. These values are very similar for every year outside of 2020 and 2021. When the Covid pandemic struck in 2020, the U.S. economy fell into a recession causing unemployment and underemployment to skyrocket and inflation rates to fall, which can be visualized on @fig-rateComparisons. These changes forced the FOMC to drop the Federal Funds Rate to its lowest point over this 10-year period. The only other time in its history it has been this low was during the recession in 2008. While these averages can show overall trends they do not fully show what happens in the data because these rates change so often.
+
+```{r}
+#| label: fig-rateComparisons
+#| fig-cap: "How Dual Mandate affects the Federal Funds Rate"
+#| cap-location: top
+#| fig-alt: "Line graph comparing federal funds, inflation, underemployment, and unemployment rates from 2016 to 2026, with sharp underemployment and unemployment spikes in 2020."
+#| fig-pos: "H"
+
+# Graph for all Rate Comparisons
+
+## Coded by Olivia Wallace
+## Reviewed by Katherine Connelly
+
+line_data <- read.csv("line_data.csv")
+
+point_data <- read.csv("point_data.csv")
+
+ggplot() + 
+  geom_line(
+    data = line_data,
+    mapping = aes(
+      x = Year,
+      y = rate,
+      color = stat,
+      linetype = stat,
+      ),
+    linewidth = .7
+    ) +
+  geom_point(
+    data = point_data,
+    mapping = aes(
+      x = Year,
+      y = rate,
+      color = stat,
+      shape = stat
+    ),
+    size = 2.5,
+    alpha = .7
+  ) +
+  scale_color_manual(values = c("#DB4325", "#EDA247", "#57C4AD", "#006164")) +
+  labs(
+    x = "Year",
+    y = "Rate (%)",
+    color = "Indicators",
+    shape = "Indicators",
+    linetype = "Indicators"
+  ) +
+  scale_x_continuous(breaks = c(2016, 2018, 2020, 2022, 2024, 2026)) +
+  theme_bw() +
+  theme(
+    legend.position = "bottom",
+    text = element_text(family = "serif"),
+    plot.title = element_text(face = "bold"),
+    legend.text = element_text(size = 7),
+    legend.title = element_text(size = 10)
+        )
+
+```
+
+A line graph compares four economic indicators from 2016 through 2026, with years on the horizontal axis and rate percentages on the vertical axis. The chart is titled “Overall Rate Comparisons Graph,” with the subtitle “How Dual Mandate affects the Federal Funds Rate.” A legend below the graph identifies the series by color and marker: gold for federal funds rate, green for inflation, light blue for underemployment, and dark blue for unemployment.
+
+The light-blue underemployment line starts near 10%, declines to about 7% by 2019, spikes above 22% in 2020, then falls and levels near 7–8% from 2022 onward. The dark-blue unemployment line is around 5% before rising sharply to about 14% in 2020, then drops to roughly 4% and remains near that level. The green inflation line fluctuates around 2% through 2020, rises to about 6–7% in 2022, and gradually declines afterward. The gold federal funds rate rises from near 0% to about 2% by 2019, stays near 0% through 2022, then climbs to around 5% in 2023–2024 before easing to roughly 4% by 2026. The chart has a white background, gray gridlines, and colored dashed lines with distinct markers.
+
+The lines shown in @fig-rateComparisons, above show the movement of four rates throughout the past 10 years: employment, underemployment, inflation, and the federal funds rate. The lines were made using the monthly data, while the points use yearly data. This represents how the yearly averages do not get the full picture of the economy, as a lot can change in one month. Generally, the Federal Funds Rate and the Unemployment/Underemployment Rate have an inverse relationship: as unemployment increases, the FOMC lowers the federal funds rate, and vice versa. The federal funds rate responds to the unemployment rate. The graph shows this especially in 2020, when the Unemployment and Underemployment Rates skyrocket due to the Covid-19 pandemic, so the Federal Funds Rate drops to almost zero. Conversely, the Inflation Rate has a direct relationship with the Federal Funds Rate, meaning they both increase or decrease at the same time.
+
+With this information, we aimed to look into whether Unemployment/Underemployment or Inflation has a greater correlation to the movement of the Federal Funds Rate. Using the graph, over the past 10 years, it seems the Federal Funds Rate reacts faster to the Unemployment and Underemployment Rates. This can be visualized in @fig-rateComparisons in 2021 and 2022, the Federal Funds Rate does not go back up until the Unemployment and Underemployment Rates have dropped back down to near their normal in 2022. At the same time, the Inflation Rate began increasing in 2021 but the Federal Funds Rate was unable to move yet because of the Unemployment/Underemployment Rates.
+
+To get further insight on what has a bigger impact on the Federal Funds Rate, we believe it is important to look further back because the early 2020’s are outliers from all the data that has been recorded regarding these rates. Over this 10-year period, approximately 30% of the data is abnormal, while all these rates have been around for over 70 years. Using the entire data or a random sample of years may better show the true trends of these economic rates.
+
+## Discussion
+
+The same story appeared across every part of our analysis: the economy was calm from 2016 to 2020, then had a sudden shock from the 2020 COVID-19 pandemic, followed by skyrocketing inflation and unemployment in 2021 and 2022, and a gradual return towards normalcy afterward. Each rate we studied responded to these events differently, and the federal funds rate moved in response to its dual mandate.
+
+In the unemployment section, unemployment fell steadily from 2016 to 2019, spiked sharply in 2020 when businesses closed during the pandemic, and recovered to near pre-pandemic levels by 2022. Every racial and ethnic group followed this same pattern, but the gaps between groups never closed. Black or African American workers had the highest unemployment rate in every year, while Asian workers generally had the lowest. This shows that even when the economy recovers as a whole, the recovery is not experienced equally by everyone.
+
+In the inflation section, we found that headline, food, energy, and core inflation were distinguised by how much their rates varied. Energy was by far the most volatile, while core inflation stayed more constant. This explains why headline inflation tells a more dramatic story than core inflation: food and energy prices push headline inflation up and down. At the same time, core inflation rose substantially in 2021 and 2022, showing that the inflation surge was not caused by food and energy alone but reflected broader price increases across the economy.
+
+The overall section brought these pieces together by comparing unemployment, underemployment, and inflation to the federal funds rate. When unemployment and underemployment skyrocketed in 2020, the Federal Reserve lowered the federal funds rate to nearly zero. Even when inflation began rising in 2021, the rate stayed low until unemployment and underemployment had returned closer to normal in 2022, and only then did the rate climb to around 5 percent in 2023 and 2024. Based on this period, the federal funds rate appeared to respond more quickly to unemployment than to inflation. Now that both unemployment and inflation have settled, the rate has begun to ease, though inflation remains somewhat above its pre-2021 levels.
+
+There are several directions for future work. First, as mentioned in the overall section, our ten-year window includes the pandemic, which makes a large share of our data unusual. Extending the analysis back several decades, including earlier recessions such as 2008, would show whether the Federal Reserve consistently reacts faster to unemployment than to inflation, or whether this pattern was specific to the pandemic. Second, our conclusions were based on looking at graphs and yearly averages. A future analysis could measure the relationship more precisely, for example, by calculating correlations between each rate and the federal funds rate at different time lags, to see how many months it takes for the federal funds rate to respond. Third, there may be other explanations for why the rate stayed low in 2021. One hypothesis worth testing is that the Federal Reserve expected the early rise in inflation to be temporary, which would mean its delay was a judgment about inflation rather than only a reaction to unemployment. Finally, future work could look at whether changes in the federal funds rate affect unemployment differently across racial and ethnic groups, since our unemployment section showed that the gaps between groups stayed consistent even as the overall economy changed.
+
+
+## Author Contribution
+
+Katya contributed to the project by writing the introduction and completing the data provenance and case attributes sections. She also completed the inflation section by creating two data tables and two  graphs, along with writing the explanations and descriptions for the visualizations. Katherine completed the FAIR and CARE section, author contributions, and created the data table and graph for the unemployment section, including the written explanations and descriptions beneath the visualizations. Olivia wrote the case attributions and completed the overall section, including creating the data table and graph and writing the explanations and descriptions. All group members contributed to their assigned sections and worked together to complete the overall project.
+
+{{< pagebreak >}} 
+
+## References
+
+Bureau of Labor Statistics Data. (n.d.). Data.Bls.Gov. Retrieved December 6, 2026, from https://data.bls.gov/timeseries/CUUR0000SA0L1E?output_view=pct_12mths
+
+Table A-15. alternative measures of labor underutilization. (n.d.). Www.Bls.Gov. Retrieved December 6, 2026, from https://www.bls.gov/webapps/legacy/cpsatab15.htm
+
+Table data - federal funds effective rate \| FRED \| St. Louis Fed. (2024). Stlouisfed.Org. https://fred.stlouisfed.org/data/FEDFUNDS
+
+U.S. BUREAU OF LABOR STATISTICS. (2025). 12-Month percentage change, consumer price index, selected categories. U.S. Bureau of Labor Statistics. https://www.bls.gov/charts/consumer-price-index/consumer-price-index-by-category-line-chart.htm
+
+U.S. Bureau of Labor Statistics. (2025). Civilian unemployment rate. U.S. Bureau of Labor Statistics. Bls.Gov. https://www.bls.gov/charts/employment-situation/civilian-unemployment-rate.htm
+
+{{< pagebreak >}} 
+
+## Code Appendix
+
+```{r}
+#| label: codeAppend
+#| ref-label: !expr knitr::all_labels()
+#| echo: true
+#| eval: false
+```
