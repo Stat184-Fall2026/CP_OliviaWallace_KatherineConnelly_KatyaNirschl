@@ -14,6 +14,8 @@ execute:
 
 ```{r}
 # Load Packages
+# Style Guide: https://style.tidyverse.org/
+
 library(tidyverse)
 library(rvest)
 library(kableExtra)
@@ -99,41 +101,52 @@ The summary table shows the average unemployment rate for each year from 2016 to
 #| fig-cap: "Unemployment Rate by Group, Jan 2016 to Present"
 #| cap-location: top
 #| fig-pos: "H"
-#| fig-alt: Scatter plot of monthly unemployment rates by race, 2016 to present, showing a sharp spike in 2020   followed by a decline and mostly lower rates thereafter.
+#| fig-alt: "Scatter plot of monthly unemployment rates by race, 2016 to present, showing a sharp spike in 2020   followed by a decline and mostly lower rates thereafter."
 # Graph for Unemployment Rates
 
 ## Coded by Katherine Connelly
 ## Reviewed by Katya Nirschl
 
 # Read original monthly data
-testTable2 <- read.csv("Unemployment.csv", check.names = FALSE)
+test_table_2 <- read.csv("Unemployment.csv", check.names = FALSE)
 
 # Reshape the data for the graph
-testTable2 <- testTable2 |>
+test_table_2 <- test_table_2 |>
   mutate(across(-Month, as.numeric)) |>
-  pivot_longer(cols = -Month,
-               names_to = "Race",
-               values_to = "Rate")
+  pivot_longer(
+    cols = -Month,
+    names_to = "Race",
+    values_to = "Rate"
+    )
 
 # Convert Month to Date format
-testTable2$Date <- as.Date(paste("01", testTable2$Month), 
-                           format = "%d %b %Y")
+test_table_2$Date <- as.Date(
+  paste("01", test_table_2$Month), 
+  format = "%d %b %Y"
+  )
 
 # Create the graph
-ggplot(testTable2, aes(x = Date, y = Rate, color = Race, shape = Race)) +
+ggplot(test_table_2, aes(x = Date, y = Rate, color = Race, shape = Race)) +
   geom_point() +
-  scale_color_manual(values = c("Total" = "#efc86e",
-                                "White" = "#97c684",
-                                "Black or African American" = "#6f9969",
-                                "Asian" = "#454a74",
-                                "Hispanic or Latino" = "#aab5d5")) +
-  labs(x = "Month",
-       y = "Unemployment Rate (%)") +
+  scale_color_manual(
+    values = c("Total" = "#efc86e",
+               "White" = "#97c684",
+               "Black or African American" = "#6f9969",
+               "Asian" = "#454a74",
+               "Hispanic or Latino" = "#aab5d5")
+                     ) +
+  labs(
+    x = "Month",
+    y = "Unemployment Rate (%)"
+    ) +
   theme_bw() +
-  theme(legend.position = "bottom",
-        text = element_text(family = "serif"),
-        plot.title = element_text(face = "bold"),
-        legend.text = element_text(size = 8))
+  theme(
+    legend.position = "bottom",
+    text = element_text(family = "serif"),
+    plot.title = element_text(face = "bold"),
+    legend.text = element_text(size = 8)
+    )
+
 ```
 
 Long description: A scatter plot shows monthly unemployment rates by race from January 2016 to the present. The horizontal axis is labeled “Month,” with years from 2016 through 2026; the vertical axis is labeled “Unemployment Rate (%)” and has grid lines at 5%, 10%, and 15%. Six marker styles distinguish the groups: Asian (navy circles), Black or African American (green triangles), Hispanic or Latino (light-blue squares), Total (gold plus signs), and White (green outlined squares with an X).
@@ -163,7 +176,8 @@ inflation_boxplot_data <- read.csv("inflation_boxplot_data.csv")
 
 summary_inflation_by_measure <- inflation_boxplot_data |> 
   mutate(
-    Measure = factor(Measure, levels = c("Headline", "Food", "Energy", "Core"))
+    Measure = factor(Measure,
+                     levels = c("Headline", "Food", "Energy", "Core"))
   ) |>
   group_by(Measure) |>
   summarize(
@@ -232,10 +246,10 @@ These patterns suggest that the price increases of the early 2020s were broad, s
 ## Reviewed by Olivia Wallace
 
 measure_colors <- c(
-Headline = "#454a74",
-Core = "#6f9969",
-Food = "#aab5d5",
-Energy = "#efc86e"
+  Headline = "#454a74",
+  Core = "#6f9969",
+  Food = "#aab5d5",
+  Energy = "#efc86e"
 )
 
 ## Sub-figure 1: volatility box plot ----
@@ -244,7 +258,8 @@ Energy = "#efc86e"
 
 inflation_boxplot <- read.csv("inflation_boxplot_data.csv") |>
   mutate(
-    Measure = factor(Measure, levels = c("Headline", "Food", "Energy", "Core"))
+    Measure = factor(Measure, 
+                     levels = c("Headline", "Food", "Energy", "Core"))
   ) |>
   ggplot(aes(x = Measure, y = Rate, fill = Measure)) +
   geom_boxplot(alpha = 0.7) +
@@ -267,7 +282,11 @@ inflation_line <- core_vs_headline_by_month |>
   mutate(Date = as.Date(Date)) |> 
   ggplot(aes(x = Date)) +
   geom_line(aes(y = Headline, color = "Headline"), linewidth = .8) +
-  geom_line(aes(y = Core, color = "Core"), linewidth = .8, linetype = "dashed") +
+  geom_line(
+    aes(y = Core, color = "Core"), 
+    linewidth = .8, 
+    linetype = "dashed"
+    ) +
   scale_color_manual(values = measure_colors) +
   scale_x_date(date_breaks = "2 years", date_labels = "%Y") +
     labs(
@@ -312,10 +331,12 @@ In this section we will look into how the overall unemployment rate and inflatio
 average_data <- read.csv("average_data.csv")
 
 average_data |>
-  kable(digits = 2,
-        caption = "Rates of Economics Monthly for the Past 10 Years",
-        col.names = c("Year", "Unemployment Rate", "Underemployment Rate",
-                      "Inflation Rate", "Federal Funds Rate")) |>
+  kable(
+    digits = 2,
+    caption = "Rates of Economics Monthly for the Past 10 Years",
+    col.names = c("Year", "Unemployment Rate", "Underemployment Rate",
+                  "Inflation Rate", "Federal Funds Rate")
+    ) |>
   kable_styling(
     "striped",
     position = "center",
@@ -343,15 +364,16 @@ line_data <- read.csv("line_data.csv")
 point_data <- read.csv("point_data.csv")
 
 ggplot() + 
-  geom_line(data = line_data,
-            mapping = aes(
-              x = Year,
-              y = rate,
-              color = stat,
-              linetype = stat,
-            ),
-            linewidth = .7
-            ) +
+  geom_line(
+    data = line_data,
+    mapping = aes(
+      x = Year,
+      y = rate,
+      color = stat,
+      linetype = stat,
+      ),
+    linewidth = .7
+    ) +
   geom_point(
     data = point_data,
     mapping = aes(
@@ -369,16 +391,17 @@ ggplot() +
     y = "Rate (%)",
     color = "Indicators",
     shape = "Indicators",
-    linetype = "Indicators",
-    alt = "A graph showing year on the x and rate on the y with four different economic indicators graphed."
+    linetype = "Indicators"
   ) +
   scale_x_continuous(breaks = c(2016, 2018, 2020, 2022, 2024, 2026)) +
   theme_bw() +
-  theme(legend.position = "bottom",
-        text = element_text(family = "serif"),
-        plot.title = element_text(face = "bold"),
-        legend.text = element_text(size = 7),
-        legend.title = element_text(size = 10))
+  theme(
+    legend.position = "bottom",
+    text = element_text(family = "serif"),
+    plot.title = element_text(face = "bold"),
+    legend.text = element_text(size = 7),
+    legend.title = element_text(size = 10)
+        )
 
 ```
 
