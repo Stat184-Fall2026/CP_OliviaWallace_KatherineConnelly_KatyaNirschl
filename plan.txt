@@ -15,7 +15,9 @@ Course Project Plan
 	          •	Each member complete first draft of table and data visualizations
 	          •	Overall Comparison (Work: Olivia, Check:Katya)
 	              •	Get scrape file data into current RStudio environment
+	              • Tidy data so all dates are in the same format so they can be joined
               	•	Join all four data frames by the year and month
+              	• Create data frame for the table and use summarize function to do yearly averages.
               	•	Create table using kable function
               	•	Edit table and make aesthetic using kable_styling functions
               	•	Using joined data frame create plot using geom_line containing 4 different lines
@@ -23,7 +25,15 @@ Course Project Plan
 	              •	Write alt text for the plot
               	•	Write Short description for the plot
           	•	Unemployment Comparison (Work: Katherine, Check: Olivia)
-              	•	Steps to create plot and table
+              	•	Open scraped data file for unemployment data
+              	• Tidy the data file so only 2016 and later remains
+              	• Keep columns for overall unemployment and for each race
+              	• Make summary table so each attribute shows the yearly average
+              	• Use kable function and kable_styling to make table aesthetic
+              	• Using original tidy data frame plot the points with geom_point
+              	• Use scale functions to set colors 
+              	• Use labs and theme to set text surrounding graph
+              	• Write alt text and description for plot
             Inflation Comparison (Work: Katya, Check: Katherine)
               	•	Get scrape inflation data into current RStudio environment by reading the csv
               	•	Tidy the inflation data
