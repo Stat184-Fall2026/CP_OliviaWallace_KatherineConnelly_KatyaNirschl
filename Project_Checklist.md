@@ -23,8 +23,8 @@ The following checklists provide your team with an expanded listing of all eleme
   - [x] Complete the CP #3 assignment in MyOpenMath; be sure to talk with your instructor to get the code.
 
 ## Planning
-- [ ] Follow and apply the principles and elements of Open Science as well as PCIP.
-- [ ] Create (and update) a detailed plan for your project.
+- [x] Follow and apply the principles and elements of Open Science as well as PCIP.
+- [x] Create (and update) a detailed plan for your project.
   - [x] Be sure to identify the three required products: [EDA Report](#eda-report), [GitHub Repo](#github-repo), and [Work-in-Progress Presentation](#work-in-progress-presentation).
   - [x] Incorporate details on who taking the lead role on each part.
   - [x] Incorporate details on who is going to be reviewing other's work at different stages.
@@ -39,7 +39,7 @@ The following checklists provide your team with an expanded listing of all eleme
 - [x] All code should be written according to a Style Guide of your choice. List this Style Guide as a code comment in your first code chunk.
   - [x] *Each* team member must take the lead role for at least two code chunks and be the reviewer for each other member.
 - [x] Conduct Exploratory Data Analysis
-  - [ ] Prepare a reproducible report; see the [EDA Report Checklist](#eda-report) for more details.
+  - [x] Prepare a reproducible report; see the [EDA Report Checklist](#eda-report) for more details.
   - [x] Create multiple data visualizations (tables and figures) that assist both the team and readers in understanding the data.
     - [x] Data visualizations should show a variety of your skills and geometries.
     - [x] *Each* team member should be the main author behind __at least one__ professional looking table (__not__ a raw data table).
@@ -89,9 +89,9 @@ The primary product your team must produce is a reproducible Exploratory Data An
 
 A second product your team must produce is an appropriate GitHub repository for your team's work. To this end, each team must ensure that their repo has evidence of all of the following:
 
-- [ ] Have a proper README file for the repo.
+- [x] Have a proper README file for the repo.
 - [x] All files necessary to reproduce the team's analysis should be in the repo.
-- [ ] The main branch should be fully up-to-date at time of submission.
+- [x] The main branch should be fully up-to-date at time of submission.
 - [x] The team should use branches; there should be at least a main branch and one development ("dev") branch for each team member.
 - [x] Each member must have at least five (5) commits with appropriate subjects/messages.
 - [x] The team should use the Issues feature regularly and appropriately.
@@ -117,12 +117,12 @@ A third product your team will produce is a __*short*__ presentation where you'r
   - [x] Each member must be present and contribute to the presentation.
 - [x] Checkpoint #5
   - [x] Individually, each person must provide peer feedback AND be good audience members (practicing professionalism) for all group's presentations.
-- [ ] Checkpoint #6
-  - [ ] Finalize your work and render your final __PDF__.
-  - [ ] Proof read your work; fix any issues and re-render.
-  - [ ] Make sure that your project repo is fully up-to-date and has all necessary files on the `main` branch.
-  - [ ] Upload your rendered PDF to the appropriate submission portal in Canvas by the deadline.
-  - [ ] On your Canvas submission, include a comment that contains the URL to your group's GitHub repo.
-- [ ] Checkpoint #7
-  - [ ] Each team member must complete their Peer & Self Evaluations for working together on this project. This will be an assignment in MyOpenMath and needs to be completed by the deadline.
+- [x] Checkpoint #6
+  - [x] Finalize your work and render your final __PDF__.
+  - [x] Proof read your work; fix any issues and re-render.
+  - [x] Make sure that your project repo is fully up-to-date and has all necessary files on the `main` branch.
+  - [x] Upload your rendered PDF to the appropriate submission portal in Canvas by the deadline.
+  - [x] On your Canvas submission, include a comment that contains the URL to your group's GitHub repo.
+- [x] Checkpoint #7
+  - [x] Each team member must complete their Peer & Self Evaluations for working together on this project. This will be an assignment in MyOpenMath and needs to be completed by the deadline.
 
