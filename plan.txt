@@ -1,0 +1,64 @@
+Course Project Plan
+	  •	Github Repository (Olivia)
+	      • Create Github Repository for project with name “CP_OliviaWallace_KatherineConnelly_KatyaNirschl”
+      	•	Fill out ReadME 
+      	•	Upload Data Files and create “development_scrape”
+      	•	Create “scrape” R file
+            	•	Within file, scrape all needed data sets
+	            •	Then tidy all needed data sets
+	            •	Push results to dev branch
+	      •	Each member create development branch “dev_name” to complete their part of the work
+	      •	Complete you work within you dev branch (work plans to follow) 
+	      •	Push work to origin, then pull completed R file to main branch
+	      •	After all files have been uploaded, edit the organization of the branches so there are properly named folders with easy to follow steps
+	      •	Work in Progress Report (Katya or Katherine)
+	          •	Each member complete first draft of table and data visualizations
+	          •	Overall Comparison (Work: Olivia, Check:Katya)
+	              •	Get scrape file data into current RStudio environment
+              	•	Join all four data frames by the year and month
+              	•	Create table using kable function
+              	•	Edit table and make aesthetic using kable_styling functions
+              	•	Using joined data frame create plot using geom_line containing 4 different lines
+	              •	Use scale and theme functions to change aesthetics
+	              •	Write alt text for the plot
+              	•	Write Short description for the plot
+          	•	Unemployment Comparison (Work: Katherine, Check: Olivia)
+              	•	Steps to create plot and table
+            Inflation Comparison (Work: Katya, Check: Katherine)
+              	•	Get scrape inflation data into current RStudio environment by reading the csv
+              	•	Tidy the inflation data
+	                  ⁃	subset data by selecting columns: Date, All items, Food, Energy, All items less food and energy
+                  	⁃	filter data to start in year 2016 and end in sept 2026
+	                  ⁃	drop NA values
+              	•	create summary table by measure: Median, IQR, min max
+	              •	group data by year
+	              •	create summary table of inflation by year
+	              •	Edit tables and make aesthetic using kable_styling functions
+	              •	Create data visualization
+	                 ⁃	set color palette
+	                 ⁃	use geom box plot to crate box plot using inflation summary data
+                	 ⁃ set titles and aethetics
+                  	⁃	use geom line to create line plot for inflation data over time
+                  	⁃	set titles and aethetics
+	              •	combine the two plots
+	              •	Write overall title for the plot
+	              •	Write alt text for the plot
+              	•	Write Short description for the plot
+	              •	Gather code for each data table and visualization and text for each members work
+	•	Open WiP report template quarto file in R
+	•	Edit file and add code chunks for tables and graphics
+	•	EDA Report (Katya or Katherine)
+	•	After each members’ work has been checked by another, make any necessary changes to your code
+	•	Each member write analysis on their plots 
+	•	Olivia’s analysis checked by Katherine
+	•	Katherine’s analysis checked by Katya
+	•	Katya’s analysis checked by Olivia
+	•	Create Quarto file for final analysis
+	•	Fill out YAML header
+	•	Write introduction to data being explored
+	•	Collect code chunks for data visualizations, long descriptions, and analysis
+	•	Combine all collected information into quarto document
+	•	Add overall connection of analysis by all three members
+	•	Add references section with information on where data was found
+	•	Create code for code appendix
+
