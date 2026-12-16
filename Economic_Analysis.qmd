@@ -129,11 +129,11 @@ test_table_2$Date <- as.Date(
 ggplot(test_table_2, aes(x = Date, y = Rate, color = Race, shape = Race)) +
   geom_point() +
   scale_color_manual(
-    values = c("Total" = "#efc86e",
-               "White" = "#97c684",
-               "Black or African American" = "#6f9969",
-               "Asian" = "#454a74",
-               "Hispanic or Latino" = "#aab5d5")
+    values = c("Total" = "#EDA247",
+               "White" = "#57C4AD",
+               "Black or African American" = "#DB4325",
+               "Asian" = "#006164",
+               "Hispanic or Latino" = "#7B5EA7")
                      ) +
   labs(
     x = "Month",
@@ -246,10 +246,10 @@ These patterns suggest that the price increases of the early 2020s were broad, s
 ## Reviewed by Olivia Wallace
 
 measure_colors <- c(
-  Headline = "#454a74",
-  Core = "#6f9969",
-  Food = "#aab5d5",
-  Energy = "#efc86e"
+  Headline = "#006164",
+  Core = "#DB4325",
+  Food = "#EDA247",
+  Energy = "#57C4AD"
 )
 
 ## Sub-figure 1: volatility box plot ----
@@ -385,7 +385,7 @@ ggplot() +
     size = 2.5,
     alpha = .7
   ) +
-  scale_color_manual(values = c("#efc86e", "#6f9969", "#aab5d5", "#454a74")) +
+  scale_color_manual(values = c("#DB4325", "#EDA247", "#57C4AD", "#006164")) +
   labs(
     x = "Year",
     y = "Rate (%)",
