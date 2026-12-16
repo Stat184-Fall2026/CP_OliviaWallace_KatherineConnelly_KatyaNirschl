@@ -86,7 +86,7 @@ The main case attributes we looked into are unemployment, inflation, underemploy
 ## Coded by Katherine Connelly
 ## Reviewed by Olivia Wallace
 
-unemployment_rate <- read.csv("EDA_CSVs/UnemploymentSummary.csv", check.names = FALSE)
+unemployment_rate <- read.csv("EDA_CSVs/unemployment_summary.csv", check.names = FALSE)
 
 unemployment_rate |> 
   kable(digits = 2, format = "latex", booktabs = TRUE, linesep = "") |> 
