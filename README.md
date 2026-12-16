@@ -6,10 +6,6 @@ This repo will be used to share information between team members as we all analy
 
 Each group member will take different data from above and look into the relationship the different variables have over months or years to see recent changes in the economy.
 
-### Interesting Insight (Optional)
-
-This is optional but highly recommended. You'll include one interesting insight from your project as part of the README. This insight is most effective when you include a visual. Keep in mind that this visual must be included as an image file (e.g., JPG, PNG, etc.). You can export plots created with `{ggplot2}` by using the function `ggsave`.
-
 ## Data Sources and Acknowledgements
 
 Our data has been obtained from the U.S. Bureau of Labor Statistics website and the Federal Reserve Bank (FRED) website.
